@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TJKT BUSINESS LEARNING | Media Pembelajaran Interaktif SMK Kelas X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040916',
+              900: '#070f24',
+              800: '#0d1936',
+              700: '#15254d',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040916;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Futuristic Tech Grid Background */
+    .bg-tech-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.07) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(13, 25, 54, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 12px 28px -8px rgba(6, 182, 212, 0.25);
+    }
+
+    /* Animated Data Packets along SVG Paths */
+    @keyframes packetFlow {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .animate-packet {
+      stroke-dasharray: 8 16;
+      animation: packetFlow 2.2s linear infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .animate-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070f24; }
+    ::-webkit-scrollbar-thumb { background: #15254d; border-radius: 9999px; border: 1px solid rgba(34, 211, 238, 0.2); }
+    ::-webkit-scrollbar-thumb:hover { background: #0891b2; }
+
+    /* Print Styling for Student Summary Report */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .glass-panel { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-tech-grid min-h-screen flex flex-col selection:bg-cyan-500 selection:text-navy-950">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. HALAMAN PEMBUKA (LANDING / ONBOARDING VIEW)
+  ====================================================================== -->
+  <section id="landing-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10 relative overflow-hidden">
+    <!-- Ambient Glowing Orbs -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl w-full glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative z-10 border border-cyan-400/25">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Left Column: Title, Identity & Student Login Form -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            SMK KELAS X • DASAR-DASAR KEJURUAN TJKT
+          </div>
+
+          <div>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+              TJKT <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">BUSINESS</span> LEARNING
+            </h1>
+            <p class="mt-3 text-slate-300 text-base sm:text-lg leading-relaxed">
+              Media Pembelajaran Interaktif: <strong class="text-cyan-300 font-semibold">Proses Bisnis di Bidang Teknik Jaringan Komputer dan Telekomunikasi</strong>. Jalankan misi sebagai teknisi junior profesional!
+            </p>
+          </div>
+
+          <!-- Student Login Form -->
+          <form id="login-form" class="bg-navy-900/80 border border-cyan-500/20 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Identitas Teknisi Muda</span>
+              <span class="text-xs text-slate-400">Wajib diisi sebelum mulai</span>
+            </div>
+
+            <div>
+              <label for="student-name" class="block text-sm font-medium text-slate-200 mb-1.5">Nama Lengkap Siswa</label>
+              <input type="text" id="student-name" required placeholder="Contoh: Ahmad Fauzan"
+                class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="student-class" class="block text-sm font-medium text-slate-200 mb-1.5">Kelas</label>
+                <select id="student-class"
+                  class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition">
+                  <option value="X TJKT 1">X TJKT 1</option>
+                  <option value="X TJKT 2">X TJKT 2</option>
+                  <option value="X TJKT 3">X TJKT 3</option>
+                  <option value="X TJKT 4">X TJKT 4</option>
+                  <option value="LAINNYA">Lainnya (Ketik Manual)</option>
+                </select>
+              </div>
+              <div id="custom-class-wrapper" class="hidden">
+                <label for="custom-class" class="block text-sm font-medium text-slate-200 mb-1.5">Nama Kelas</label>
+                <input type="text" id="custom-class" placeholder="Misal: X TKJ A"
+                  class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-display font-extrabold text-base tracking-wide shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>MULAI BELAJAR</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Futuristic Animated SVG Network Infrastructure -->
+        <div class="lg:col-span-6">
+          <div class="bg-navy-950/80 border border-cyan-500/25 rounded-2xl p-4 sm:p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="text-xs font-mono text-cyan-400">TOPOLOGI INFRASTRUKTUR BISNIS TJKT</span>
+            </div>
+
+            <!-- Custom Interactive SVG Network Topology Illustration -->
+            <svg viewBox="0 0 540 380" class="w-full h-auto drop-shadow-[0_0_15px_rgba(6,182,212,0.18)]" role="img" aria-label="Ilustrasi Jaringan Komputer, Server, Router, Switch, dan Internet">
+              <defs>
+                <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#15254d" />
+                  <stop offset="100%" stop-color="#09132b" />
+                </linearGradient>
+              </defs>
+
+              <!-- Connection Lines (Static Base) -->
+              <line x1="270" y1="68" x2="270" y2="132" stroke="#1e3a5f" stroke-width="3" />
+              <line x1="270" y1="168" x2="130" y2="225" stroke="#1e3a5f" stroke-width="3" />
+              <line x1="270" y1="168" x2="410" y2="225" stroke="#1e3a5f" stroke-width="3" />
+              <line x1="130" y1="262" x2="75" y2="318" stroke="#1e3a5f" stroke-width="2.5" />
+              <line x1="130" y1="262" x2="185" y2="318" stroke="#1e3a5f" stroke-width="2.5" />
+              <line x1="410" y1="262" x2="355" y2="318" stroke="#1e3a5f" stroke-width="2.5" />
+              <line x1="410" y1="262" x2="465" y2="318" stroke="#1e3a5f" stroke-width="2.5" />
+
+              <!-- Animated Data Flow Packets -->
+              <line x1="270" y1="68" x2="270" y2="132" stroke="#22d3ee" stroke-width="3" class="animate-packet" />
+              <line x1="270" y1="168" x2="130" y2="225" stroke="#22d3ee" stroke-width="3" class="animate-packet" />
+              <line x1="270" y1="168" x2="410" y2="225" stroke="#38bdf8" stroke-width="3" class="animate-packet" />
+              <line x1="130" y1="262" x2="75" y2="318" stroke="#22d3ee" stroke-width="2.5" class="animate-packet" />
+              <line x1="130" y1="262" x2="185" y2="318" stroke="#22d3ee" stroke-width="2.5" class="animate-packet" />
+              <line x1="410" y1="262" x2="355" y2="318" stroke="#38bdf8" stroke-width="2.5" class="animate-packet" />
+              <line x1="410" y1="262" x2="465" y2="318" stroke="#38bdf8" stroke-width="2.5" class="animate-packet" />
+
+              <!-- 1. INTERNET CLOUD / ISP -->
+              <g transform="translate(190, 12)">
+                <rect x="0" y="0" width="160" height="56" rx="28" fill="url(#boxGrad)" stroke="url(#cyberGrad)" stroke-width="2" />
+                <circle cx="42" cy="28" r="11" fill="none" stroke="#22d3ee" stroke-width="2" />
+                <ellipse cx="42" cy="28" rx="5" ry="11" fill="none" stroke="#22d3ee" stroke-width="1.5" />
+                <line x1="31" y1="28" x2="53" y2="28" stroke="#22d3ee" stroke-width="1.5" />
+                <text x="64" y="25" fill="#f8fafc" font-family="Plus Jakarta Sans" font-size="12" font-weight="700">INTERNET / ISP</text>
+                <text x="64" y="41" fill="#22d3ee" font-family="JetBrains Mono" font-size="9.5">Backbone Fiber</text>
+              </g>
+
+              <!-- 2. CORE ROUTER & FIREWALL -->
+              <g transform="translate(195, 130)">
+                <rect x="0" y="0" width="150" height="44" rx="10" fill="url(#boxGrad)" stroke="#22d3ee" stroke-width="2" />
+                <circle cx="24" cy="22" r="10" fill="#06b6d4" fill-opacity="0.2" stroke="#22d3ee" stroke-width="1.5" />
+                <path d="M20 22h8M24 18v8" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" />
+                <text x="44" y="20" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="700">CORE ROUTER</text>
+                <text x="44" y="34" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">Gateway &amp; NAT</text>
+              </g>
+
+              <!-- 3. DATA CENTER / SERVER RACK (LEFT) -->
+              <g transform="translate(55, 215)">
+                <rect x="0" y="0" width="150" height="52" rx="10" fill="url(#boxGrad)" stroke="#38bdf8" stroke-width="2" />
+                <!-- Server Rack Icon -->
+                <rect x="14" y="11" width="24" height="8" rx="2" fill="#0f172a" stroke="#22d3ee" stroke-width="1.3" />
+                <circle cx="19" cy="15" r="1.5" fill="#10b981" />
+                <rect x="14" y="22" width="24" height="8" rx="2" fill="#0f172a" stroke="#22d3ee" stroke-width="1.3" />
+                <circle cx="19" cy="26" r="1.5" fill="#22d3ee" />
+                <rect x="14" y="33" width="24" height="8" rx="2" fill="#0f172a" stroke="#22d3ee" stroke-width="1.3" />
+                <circle cx="19" cy="37" r="1.5" fill="#10b981" />
+                <text x="46" y="23" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="11" font-weight="700">SERVER RACK</text>
+                <text x="46" y="37" fill="#38bdf8" font-family="JetBrains Mono" font-size="9">Cloud &amp; Data Center</text>
+              </g>
+
+              <!-- 4. DISTRIBUTION SWITCH (RIGHT) -->
+              <g transform="translate(335, 215)">
+                <rect x="0" y="0" width="150" height="52" rx="10" fill="url(#boxGrad)" stroke="#38bdf8" stroke-width="2" />
+                <!-- Switch Ports -->
+                <rect x="14" y="16" width="26" height="20" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+                <circle cx="20" cy="23" r="1.5" fill="#10b981" />
+                <circle cx="27" cy="23" r="1.5" fill="#10b981" />
+                <circle cx="34" cy="23" r="1.5" fill="#22d3ee" />
+                <circle cx="20" cy="29" r="1.5" fill="#22d3ee" />
+                <circle cx="27" cy="29" r="1.5" fill="#10b981" />
+                <circle cx="34" cy="29" r="1.5" fill="#10b981" />
+                <text x="48" y="23" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="11" font-weight="700">SWITCH L2/L3</text>
+                <text x="48" y="37" fill="#38bdf8" font-family="JetBrains Mono" font-size="9">Distribusi LAN</text>
+              </g>
+
+              <!-- 5. CLIENT WORKSTATIONS (BOTTOM ROW) -->
+              <!-- Client 1 -->
+              <g transform="translate(32, 316)">
+                <rect x="0" y="0" width="86" height="48" rx="8" fill="#0d1936" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="31" y="7" width="24" height="15" rx="2" fill="#06b6d4" fill-opacity="0.25" stroke="#22d3ee" stroke-width="1.3" />
+                <line x1="38" y1="25" x2="48" y2="25" stroke="#22d3ee" stroke-width="1.5" />
+                <text x="43" y="39" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9">Web Server</text>
+              </g>
+              <!-- Client 2 -->
+              <g transform="translate(142, 316)">
+                <rect x="0" y="0" width="86" height="48" rx="8" fill="#0d1936" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="31" y="7" width="24" height="15" rx="2" fill="#06b6d4" fill-opacity="0.25" stroke="#22d3ee" stroke-width="1.3" />
+                <line x1="38" y1="25" x2="48" y2="25" stroke="#22d3ee" stroke-width="1.5" />
+                <text x="43" y="39" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9">DB Storage</text>
+              </g>
+              <!-- Client 3 -->
+              <g transform="translate(312, 316)">
+                <rect x="0" y="0" width="86" height="48" rx="8" fill="#0d1936" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="31" y="7" width="24" height="15" rx="2" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.3" />
+                <line x1="38" y1="25" x2="48" y2="25" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="43" y="39" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9">PC Lab SMK</text>
+              </g>
+              <!-- Client 4 -->
+              <g transform="translate(422, 316)">
+                <rect x="0" y="0" width="86" height="48" rx="8" fill="#0d1936" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="31" y="7" width="24" height="15" rx="2" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.3" />
+                <line x1="38" y1="25" x2="48" y2="25" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="43" y="39" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9">PC Kantor</text>
+              </g>
+            </svg>
+
+            <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-navy-900/90 border border-slate-800 rounded-lg p-2">
+                <div class="font-mono font-bold text-cyan-400">5 MODUL</div>
+                <div class="text-slate-400">Materi Interaktif</div>
+              </div>
+              <div class="bg-navy-900/90 border border-slate-800 rounded-lg p-2">
+                <div class="font-mono font-bold text-cyan-400">MISI 8 TAHAP</div>
+                <div class="text-slate-400">Simulasi Teknisi</div>
+              </div>
+              <div class="bg-navy-900/90 border border-slate-800 rounded-lg p-2">
+                <div class="font-mono font-bold text-cyan-400">3 GAME + KUIS</div>
+                <div class="text-slate-400">Evaluasi Otomatis</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL (SHOWN AFTER LOGIN)
+  ====================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-cyan-500/20 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        
+        <!-- Brand & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi"
+            class="lg:hidden p-2 rounded-xl bg-navy-800 border border-cyan-500/30 text-cyan-400 hover:bg-navy-700 cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <button type="button" onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 text-left cursor-pointer group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-navy-950 font-mono font-extrabold text-sm shadow-md shadow-cyan-500/20">
+              TJKT
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-sm sm:text-base text-white tracking-tight group-hover:text-cyan-300 transition">
+                TJKT BUSINESS LEARNING
+              </div>
+              <div class="text-[11px] font-mono text-cyan-400 hidden sm:block">DASAR KEJURUAN • KELAS X SMK</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Global Learning Progress Bar -->
+        <div class="hidden md:flex flex-col w-56 lg:w-72">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-400 font-medium">Progres Misi Belajar</span>
+            <span id="header-progress-text" class="font-mono font-bold text-cyan-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Student Profile Pill & Switch User -->
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 bg-navy-900 border border-cyan-500/25 px-3 py-1.5 rounded-xl">
+            <div class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold text-xs" id="avatar-initials">
+              S
+            </div>
+            <div class="leading-tight">
+              <div id="display-student-name" class="text-xs sm:text-sm font-semibold text-white max-w-[110px] sm:max-w-[160px] truncate">Siswa</div>
+              <div id="display-student-class" class="text-[11px] font-mono text-cyan-400">X TJKT</div>
+            </div>
+          </div>
+          <button type="button" onclick="logoutStudent()" title="Ganti Identitas Siswa"
+            class="p-2 rounded-xl bg-navy-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Layout Container: Sidebar + Content -->
+    <div class="max-w-7xl w-full mx-auto flex-1 flex relative">
+      
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden" onclick="toggleMobileMenu(false)"></div>
+
+      <!-- Left Navigation Sidebar -->
+      <aside id="sidebar-nav" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-navy-950/95 lg:bg-transparent border-r border-cyan-500/15 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between no-print overflow-y-auto">
+        <div class="space-y-1.5">
+          <div class="px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center justify-between">
+            <span>Menu Utama Misi</span>
+            <button type="button" class="lg:hidden text-slate-400 hover:text-white" onclick="toggleMobileMenu(false)">✕</button>
+          </div>
+
+          <nav id="nav-items-container" class="space-y-1">
+            <!-- Nav buttons injected by JS -->
+          </nav>
+        </div>
+
+        <!-- Sidebar Technician Status Box -->
+        <div class="mt-6 p-4 rounded-2xl bg-navy-900/90 border border-cyan-500/20 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400 font-semibold">STATUS TEKNISI</span>
+            <span id="rank-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 font-mono">Junior Tech</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Selesaikan seluruh materi, simulasi proyek lab, 3 game edukasi, studi kasus, evaluasi (KKM 75), dan refleksi.
+          </p>
+          <button type="button" onclick="resetAllProgress()"
+            class="w-full py-2 px-3 rounded-lg bg-slate-800/80 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-500/40 text-xs text-slate-300 hover:text-rose-300 transition cursor-pointer">
+            Reset Progres Belajar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dynamic Content Viewport -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
+        <!-- Views rendered dynamically here -->
+      </main>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & INTERACTIVE LOGIC
+  ====================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. STATE MANAGEMENT (Session + LocalStorage Persistence)
+    // ---------------------------------------------------------------------
+    const STORAGE_KEY = 'tjkt_business_learning_v1';
+
+    const defaultState = {
+      student: { name: '', className: '' },
+      activeView: 'dashboard',
+      completed: {
+        kompetensi: false,
+        materi: [false, false, false, false, false], // 5 materi
+        video: false,
+        simulasi: false,
+        games: { g1: 0, g2: 0, g3: 0, done1: false, done2: false, done3: false },
+        studiKasus: false,
+        evaluasi: false,
+        refleksi: false
+      },
+      simStep: 0,
+      caseStudy: {
+        step1: '',
+        step2: '',
+        step3: '',
+        step4: [],
+        step5: '',
+        technicianNote: ''
+      },
+      quiz: {
+        answers: {},
+        submitted: false,
+        score: 0
+      },
+      reflection: {
+        q1: '',
+        q2: '',
+        q3: '',
+        q4: '',
+        saved: false
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            completed: {
+              ...defaultState.completed,
+              ...(parsed.completed || {}),
+              games: { ...defaultState.completed.games, ...((parsed.completed && parsed.completed.games) || {}) }
+            },
+            caseStudy: { ...defaultState.caseStudy, ...(parsed.caseStudy || {}) },
+            quiz: { ...defaultState.quiz, ...(parsed.quiz || {}) },
+            reflection: { ...defaultState.reflection, ...(parsed.reflection || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+      updateProgressUI();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-400/50 text-rose-100',
+        info: 'bg-navy-900/95 border-cyan-400/50 text-cyan-100'
+      };
+      const icons = { success: '✓', error: '!', info: '⚡' };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs shrink-0">${icons[type] || '⚡'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. CURRICULUM & CONTENT DATA (INDONESIAN - KELAS X SMK TJKT)
+    // ---------------------------------------------------------------------
+    const MENU_ITEMS = [
+      { id: 'dashboard', label: 'Menu Utama', icon: '🏠', badgeKey: null },
+      { id: 'kompetensi', label: 'Kompetensi Pembelajaran', icon: '🎯', badgeKey: 'kompetensi' },
+      { id: 'materi', label: 'Materi Pembelajaran', icon: '📘', badgeKey: 'materi' },
+      { id: 'video', label: 'Video & Animasi', icon: '🎬', badgeKey: 'video' },
+      { id: 'simulasi', label: 'Simulasi Proses Bisnis', icon: '🛠️', badgeKey: 'simulasi' },
+      { id: 'game', label: 'Game Edukasi', icon: '🎮', badgeKey: 'games' },
+      { id: 'studikasus', label: 'Studi Kasus', icon: '🔍', badgeKey: 'studiKasus' },
+      { id: 'evaluasi', label: 'Evaluasi (Kuis)', icon: '📝', badgeKey: 'evaluasi' },
+      { id: 'refleksi', label: 'Refleksi', icon: '💡', badgeKey: 'refleksi' }
+    ];
+
+    const MATERI_DATA = [
+      {
+        id: 0,
+        badge: 'MATERI 01',
+        title: 'Pengertian Proses Bisnis',
+        subtitle: 'Konsep dasar, tujuan, fungsi, dan penerapan proses bisnis di kehidupan & TJKT',
+        svg: `
+          <svg viewBox="0 0 460 150" class="w-full h-auto rounded-xl bg-navy-950/90 border border-cyan-500/20 p-2">
+            <rect x="16" y="42" width="110" height="66" rx="12" fill="#0d1936" stroke="#22d3ee" stroke-width="2"/>
+            <text x="71" y="70" text-anchor="middle" fill="#22d3ee" font-family="Plus Jakarta Sans" font-size="11" font-weight="700">INPUT</text>
+            <text x="71" y="88" text-anchor="middle" fill="#cbd5e1" font-family="Inter" font-size="9.5">Kebutuhan Klien</text>
+            <path d="M132 75 L168 75" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <rect x="174" y="34" width="114" height="82" rx="14" fill="#15254d" stroke="#38bdf8" stroke-width="2.2"/>
+            <text x="231" y="66" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="11" font-weight="700">PROSES BISNIS</text>
+            <text x="231" y="84" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="9">SOP • Rancang • Kerja</text>
+            <text x="231" y="100" text-anchor="middle" fill="#94a3b8" font-family="Inter" font-size="9">Nilai Tambah</text>
+            <path d="M294 75 L330 75" stroke="#22d3ee" stroke-width="2.5"/>
+            <rect x="336" y="42" width="108" height="66" rx="12" fill="#0d1936" stroke="#10b981" stroke-width="2"/>
+            <text x="390" y="70" text-anchor="middle" fill="#34d399" font-family="Plus Jakarta Sans" font-size="11" font-weight="700">OUTPUT</text>
+            <text x="390" y="88" text-anchor="middle" fill="#cbd5e1" font-family="Inter" font-size="9.5">Layanan &amp; Solusi</text>
+          </svg>
+        `,
+        explanation: `
+          <p class="mb-3"><strong class="text-cyan-300">Pengertian Proses Bisnis:</strong> Serangkaian aktivitas atau langkah kerja yang saling terhubung, terstruktur, dan berulang yang dilakukan oleh suatu organisasi atau perusahaan untuk menghasilkan produk maupun layanan yang bernilai bagi pelanggan.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+            <div class="bg-navy-950/70 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-cyan-400 font-semibold text-sm mb-1.5">🎯 Tujuan Proses Bisnis</div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 list-disc list-inside">
+                <li>Meningkatkan efisiensi waktu dan biaya operasional.</li>
+                <li>Meminimalkan kesalahan teknis (human error).</li>
+                <li>Menjamin kepuasan dan kepercayaan pelanggan.</li>
+                <li>Menciptakan standar kualitas layanan yang konsisten.</li>
+              </ul>
+            </div>
+            <div class="bg-navy-950/70 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-cyan-400 font-semibold text-sm mb-1.5">⚙️ Fungsi Proses Bisnis</div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 list-disc list-inside">
+                <li>Panduan kerja (SOP) bagi seluruh tim dan teknisi.</li>
+                <li>Mempermudah koordinasi antar divisi perusahaan.</li>
+                <li>Alat ukur kinerja dan evaluasi keberhasilan proyek.</li>
+                <li>Dasar inovasi layanan teknologi informasi.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        example: `
+          <strong class="text-white">Contoh Sehari-hari:</strong> Pemesanan makanan via aplikasi ojek online (Pelanggan memesan → Restoran memasak → Kurir mengantar → Pelanggan menerima & memberi ulasan).<br/>
+          <strong class="text-cyan-300">Contoh Bidang TJKT:</strong> Pemasangan Wi-Fi rumah oleh ISP (Pelanggan mendaftar → Survei titik tiang ODP → Penarikan kabel fiber optik → Aktivasi ONT/Modem → Pembayaran bulanan).
+        `,
+        question: {
+          prompt: 'Apa inti utama dari sebuah proses bisnis dalam perusahaan jasa TJKT?',
+          options: [
+            'Membeli perangkat keras termahal tanpa memperhatikan kebutuhan klien',
+            'Rangkaian aktivitas terstruktur dari input kebutuhan hingga menghasilkan layanan bernilai bagi pelanggan',
+            'Menunggu kerusakan jaringan terjadi baru mencari alat kerja',
+            'Bekerja secara acak tanpa standar operasional prosedur (SOP)'
+          ],
+          correct: 1,
+          feedback: 'Tepat! Proses bisnis adalah rangkaian aktivitas terstruktur yang mengubah input (kebutuhan pelanggan) menjadi output (solusi/layanan jaringan) yang bernilai.'
+        }
+      },
+      {
+        id: 1,
+        badge: 'MATERI 02',
+        title: 'Jenis Usaha Bidang TJKT',
+        subtitle: '7 sektor bisnis utama dalam industri jaringan komputer dan telekomunikasi',
+        svg: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto rounded-xl bg-navy-950/90 border border-cyan-500/20 p-2">
+            <circle cx="230" cy="70" r="34" fill="#15254d" stroke="#22d3ee" stroke-width="2.2"/>
+            <text x="230" y="67" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="10" font-weight="800">EKOSISTEM</text>
+            <text x="230" y="80" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="9.5">BISNIS TJKT</text>
+            <g font-family="Inter" font-size="9" fill="#e2e8f0">
+              <rect x="14" y="14" width="115" height="26" rx="6" fill="#0d1936" stroke="#38bdf8"/><text x="71" y="30" text-anchor="middle">1. ISP &amp; Broadband</text>
+              <rect x="14" y="57" width="115" height="26" rx="6" fill="#0d1936" stroke="#38bdf8"/><text x="71" y="73" text-anchor="middle">2. Instalasi Jaringan</text>
+              <rect x="14" y="100" width="115" height="26" rx="6" fill="#0d1936" stroke="#38bdf8"/><text x="71" y="116" text-anchor="middle">3. Maintenance IT</text>
+              <rect x="331" y="14" width="115" height="26" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="388" y="30" text-anchor="middle">4. Konfigurasi Server</text>
+              <rect x="331" y="57" width="115" height="26" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="388" y="73" text-anchor="middle">5. Teknisi &amp; Telko</text>
+              <rect x="331" y="100" width="115" height="26" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="388" y="116" text-anchor="middle">6-7. Data Center/Cloud</text>
+            </g>
+            <line x1="129" y1="27" x2="198" y2="58" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="129" y1="70" x2="196" y2="70" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="129" y1="113" x2="198" y2="82" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="331" y1="27" x2="262" y2="58" stroke="#22d3ee" stroke-width="1.5"/>
+            <line x1="331" y1="70" x2="264" y2="70" stroke="#22d3ee" stroke-width="1.5"/>
+            <line x1="331" y1="113" x2="262" y2="82" stroke="#22d3ee" stroke-width="1.5"/>
+          </svg>
+        `,
+        explanation: `
+          <p class="mb-3">Bidang Teknik Jaringan Komputer dan Telekomunikasi memiliki peluang usaha dan karier yang sangat luas. Berikut 7 jenis usaha utamanya:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">1. Internet Service Provider (ISP):</span> Perusahaan penyedia layanan akses internet ke rumah, sekolah, maupun perusahaan (contoh: Telkom IndiHome, Biznet, MyRepublic).
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">2. Jasa Instalasi Jaringan Komputer:</span> Melayani perancangan topologi, penarikan kabel UTP/Fiber Optik, pemasangan rack server, switch, dan Access Point.
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">3. Jasa Pemeliharaan Jaringan (Maintenance):</span> Layanan perawatan berkala, pengecekan bandwidth, pembaruan firmware, dan pencegahan gangguan jaringan.
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">4. Jasa Konfigurasi Server:</span> Instalasi dan pengaturan server (Linux/Windows Server), Web Server, DNS, DHCP, MikroTik Router, serta keamanan firewall.
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">5. Jasa Teknisi Komputer &amp; Jaringan:</span> Perbaikan perangkat keras (PC/laptop), instalasi sistem operasi, crimping kabel, dan troubleshooting koneksi klien.
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <span class="font-bold text-cyan-400">6. Telekomunikasi:</span> Penyedia infrastruktur komunikasi suara dan data jarak jauh seperti jaringan seluler (4G/5G BTS), VoIP, dan satelit VSAT.
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800 sm:col-span-2">
+              <span class="font-bold text-cyan-400">7. Data Center dan Layanan Cloud:</span> Penyediaan gedung pusat data berkeamanan tinggi (colocation server), VPS, cloud storage, dan cloud hosting dengan uptime 99.9%.
+            </div>
+          </div>
+        `,
+        example: `
+          <strong class="text-cyan-300">Skenario Nyata:</strong> Sebuah rumah sakit baru bekerja sama dengan <strong>ISP</strong> untuk jalur internet utama, menyewa <strong>Jasa Instalasi Jaringan</strong> untuk memasang 120 titik LAN &amp; Wi-Fi, serta menyewa <strong>Cloud/Data Center</strong> untuk mencadangkan rekam medis pasien secara aman.
+        `,
+        question: {
+          prompt: 'Sebuah perusahaan startup membutuhkan tempat penyewaan server virtual (VPS) dan penyimpanan data online dengan keamanan tinggi serta listrik cadangan 24 jam. Jenis usaha TJKT mana yang paling tepat?',
+          options: [
+            'Jasa Crimping Kabel UTP',
+            'Data Center dan Layanan Cloud',
+            'Toko Aksesoris Komputer',
+            'Jasa Pemasangan Antena TV'
+          ],
+          correct: 1,
+          feedback: 'Benar! Data Center dan Layanan Cloud menyediakan infrastruktur server, VPS, colocation, dan cloud storage dengan keandalan daya serta keamanan tinggi.'
+        }
+      },
+      {
+        id: 2,
+        badge: 'MATERI 03',
+        title: 'Karakteristik Bisnis TJKT',
+        subtitle: '6 pilar utama yang membedakan bisnis jasa teknologi jaringan dengan bisnis ritel biasa',
+        svg: `
+          <svg viewBox="0 0 460 130" class="w-full h-auto rounded-xl bg-navy-950/90 border border-cyan-500/20 p-2">
+            <g font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" text-anchor="middle">
+              <rect x="15" y="18" width="135" height="40" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="82" y="42" fill="#f8fafc">1. Kebutuhan Pelanggan</text>
+              <rect x="162" y="18" width="135" height="40" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="229" y="42" fill="#f8fafc">2. Produk &amp; Perangkat</text>
+              <rect x="309" y="18" width="135" height="40" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="376" y="42" fill="#f8fafc">3. Jasa &amp; Keahlian</text>
+              <rect x="15" y="72" width="135" height="40" rx="8" fill="#15254d" stroke="#38bdf8"/><text x="82" y="96" fill="#22d3ee">4. Tenaga Kerja Kompeten</text>
+              <rect x="162" y="72" width="135" height="40" rx="8" fill="#15254d" stroke="#38bdf8"/><text x="229" y="96" fill="#22d3ee">5. Peralatan Khusus</text>
+              <rect x="309" y="72" width="135" height="40" rx="8" fill="#15254d" stroke="#38bdf8"/><text x="376" y="96" fill="#22d3ee">6. Layanan Purna Jual</text>
+            </g>
+          </svg>
+        `,
+        explanation: `
+          <p class="mb-3">Bisnis di bidang TJKT memiliki karakteristik unik karena memadukan perangkat keras, perangkat lunak, dan keahlian teknis manusia:</p>
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-cyan-400">
+              <strong class="text-white">1. Berbasis Kebutuhan Pelanggan (Customized):</strong> Setiap klien memiliki luas gedung, jumlah pengguna, dan anggaran berbeda sehingga solusi jaringan harus disesuaikan.
+            </div>
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-cyan-400">
+              <strong class="text-white">2. Produk Fisik &amp; Digital:</strong> Meliputi perangkat keras (router, switch, kabel, server) serta produk digital (lisensi software, bandwidth internet, akun cloud).
+            </div>
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-cyan-400">
+              <strong class="text-white">3. Jasa Teknis Berkelanjutan:</strong> Nilai utama ada pada jasa instalasi, konfigurasi, optimasi keamanan, dan pemecahan masalah (troubleshooting).
+            </div>
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-blue-400">
+              <strong class="text-white">4. Tenaga Kerja Tersertifikasi:</strong> Membutuhkan teknisi yang menguasai standar jaringan (misal sertifikasi MTCNA, CCNA, Fiber Optik, dan K3).
+            </div>
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-blue-400">
+              <strong class="text-white">5. Peralatan Kerja Khusus:</strong> Menggunakan alat ukur presisi seperti LAN Tester, Optical Power Meter (OPM), Fusion Splicer, Crimping Tool, dan OTDR.
+            </div>
+            <div class="p-2.5 rounded-lg bg-navy-950/70 border-l-4 border-emerald-400">
+              <strong class="text-white">6. Layanan Purna Jual (After-Sales &amp; SLA):</strong> Garansi pekerjaan, dukungan teknis 24/7, dan perjanjian tingkat layanan atau <em>Service Level Agreement (SLA)</em>.
+            </div>
+          </div>
+        `,
+        example: `
+          <strong class="text-cyan-300">Contoh SLA (Service Level Agreement):</strong> Sebuah ISP menjamin <em>uptime</em> koneksi internet 99,5% per bulan dan komitmen teknisi datang maksimal 4 jam setelah laporan gangguan diterima.
+        `,
+        question: {
+          prompt: 'Mengapa layanan purna jual (after-sales) dan SLA sangat krusial dalam bisnis jasa jaringan komputer?',
+          options: [
+            'Agar teknisi bisa menaikkan harga secara sepihak setiap minggu',
+            'Karena jaringan membutuhkan jaminan keandalan, garansi perbaikan, dan dukungan teknis jika terjadi gangguan setelah instalasi',
+            'Supaya pelanggan tidak perlu membayar biaya langganan',
+            'Karena kabel jaringan harus diganti baru setiap hari'
+          ],
+          correct: 1,
+          feedback: 'Sangat tepat! Infrastruktur jaringan bekerja 24 jam sehingga pelanggan membutuhkan jaminan garansi dan respons cepat (SLA) saat terjadi gangguan.'
+        }
+      },
+      {
+        id: 3,
+        badge: 'MATERI 04',
+        title: 'Tahapan Proses Bisnis TJKT',
+        subtitle: '7 tahapan sistematis dalam menjalankan proyek jaringan dari awal hingga pemeliharaan',
+        svg: `
+          <svg viewBox="0 0 460 125" class="w-full h-auto rounded-xl bg-navy-950/90 border border-cyan-500/20 p-2">
+            <g font-family="JetBrains Mono" font-size="8.5" text-anchor="middle">
+              <rect x="8" y="20" width="56" height="36" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="36" y="36" fill="#22d3ee">1. IDENTIFIKASI</text><text x="36" y="48" fill="#cbd5e1">Kebutuhan</text>
+              <rect x="72" y="20" width="56" height="36" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="100" y="36" fill="#22d3ee">2. RENCANA</text><text x="100" y="48" fill="#cbd5e1">Topologi/RAB</text>
+              <rect x="136" y="20" width="56" height="36" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="164" y="36" fill="#22d3ee">3. PENGADAAN</text><text x="164" y="48" fill="#cbd5e1">Alat &amp; Bahan</text>
+              <rect x="200" y="20" width="56" height="36" rx="6" fill="#15254d" stroke="#38bdf8"/><text x="228" y="36" fill="#ffffff">4. EKSEKUSI</text><text x="228" y="48" fill="#38bdf8">Instalasi</text>
+              <rect x="264" y="20" width="56" height="36" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="292" y="36" fill="#22d3ee">5. PENGUJIAN</text><text x="292" y="48" fill="#cbd5e1">QC &amp; Ping</text>
+              <rect x="328" y="20" width="56" height="36" rx="6" fill="#0d1936" stroke="#22d3ee"/><text x="356" y="36" fill="#22d3ee">6. SERAH</text><text x="356" y="48" fill="#cbd5e1">Terima/BAST</text>
+              <rect x="392" y="20" width="60" height="36" rx="6" fill="#0d1936" stroke="#10b981"/><text x="422" y="36" fill="#34d399">7. RAWAT</text><text x="422" y="48" fill="#cbd5e1">Maintenance</text>
+            </g>
+            <path d="M36 74 L422 74" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 5"/>
+            <text x="230" y="96" text-anchor="middle" fill="#94a3b8" font-family="Inter" font-size="9.5">Alur Standar Proyek Profesional TJKT (End-to-End Lifecycle)</text>
+          </svg>
+        `,
+        explanation: `
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">1. Identifikasi Kebutuhan Pelanggan:</strong> Wawancara klien dan survei lokasi (site survey) untuk mengetahui jumlah komputer, luas area, kebutuhan bandwidth, serta anggaran.</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">2. Perencanaan Pekerjaan:</strong> Membuat desain topologi jaringan, denah jalur kabel, skema pengalamatan IP, jadwal kerja, serta Rencana Anggaran Biaya (RAB).</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">3. Pengadaan Alat dan Bahan:</strong> Menyiapkan perangkat aktif (router, switch, AP), bahan pasif (kabel UTP/FO, konektor RJ45, ducting), serta alat kerja teknisi dan APD (K3).</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">4. Pelaksanaan Pekerjaan:</strong> Pemasangan fisik jalur kabel, crimping, perakitan rack server, serta konfigurasi IP, routing, VLAN, dan keamanan jaringan.</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">5. Pengujian Hasil Pekerjaan:</strong> Menguji konektivitas kabel dengan LAN Tester, uji ping/throughput, dan memastikan seluruh komputer klien terhubung ke internet tanpa kendala.</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">6. Serah Terima Pekerjaan:</strong> Menyerahkan dokumentasi topologi, daftar IP/password admin, pelatihan singkat operator, serta penandatanganan Berita Acara Serah Terima (BAST).</li>
+            <li class="p-2.5 rounded-lg bg-navy-950/75 border border-slate-800"><strong class="text-cyan-400">7. Pemeliharaan dan Layanan Pelanggan:</strong> Monitoring berkala, dukungan helpdesk, dan perbaikan apabila terjadi gangguan selama masa garansi atau kontrak maintenance.</li>
+          </ol>
+        `,
+        example: `
+          <strong class="text-cyan-300">Tips Profesional:</strong> Jangan pernah membeli kabel atau switch sebelum melewati tahap <strong>Identifikasi Kebutuhan &amp; Perencanaan</strong>, karena risiko salah spesifikasi atau kekurangan panjang kabel sangat tinggi!
+        `,
+        question: {
+          prompt: 'Dokumen resmi yang ditandatangani bersama klien pada tahap Serah Terima Pekerjaan setelah seluruh pengujian jaringan dinyatakan berhasil adalah...',
+          options: [
+            'Surat Izin Mengemudi (SIM)',
+            'Berita Acara Serah Terima (BAST)',
+            'Kartu Garansi Monitor',
+            'Brosur Promosi ISP'
+          ],
+          correct: 1,
+          feedback: 'Tepat sekali! Berita Acara Serah Terima (BAST) adalah bukti sah bahwa pekerjaan instalasi jaringan telah selesai diuji dan diterima oleh pelanggan.'
+        }
+      },
+      {
+        id: 4,
+        badge: 'MATERI 05',
+        title: 'Alur Kerja Perusahaan TJKT',
+        subtitle: 'Studi alur kerja nyata perusahaan jasa instalasi jaringan dari awal hingga akhir',
+        svg: `
+          <svg viewBox="0 0 460 135" class="w-full h-auto rounded-xl bg-navy-950/90 border border-cyan-500/20 p-2">
+            <g font-family="Inter" font-size="9" text-anchor="middle">
+              <rect x="14" y="16" width="96" height="42" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="62" y="34" fill="#22d3ee" font-weight="700">Customer Service</text><text x="62" y="48" fill="#cbd5e1">Terima Order</text>
+              <rect x="128" y="16" width="96" height="42" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="176" y="34" fill="#22d3ee" font-weight="700">Network Engineer</text><text x="176" y="48" fill="#cbd5e1">Survei &amp; Desain</text>
+              <rect x="242" y="16" width="96" height="42" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="290" y="34" fill="#22d3ee" font-weight="700">Admin &amp; Logistik</text><text x="290" y="48" fill="#cbd5e1">RAB &amp; Perangkat</text>
+              <rect x="356" y="16" width="90" height="42" rx="8" fill="#0d1936" stroke="#22d3ee"/><text x="401" y="34" fill="#22d3ee" font-weight="700">Tim Teknisi</text><text x="401" y="48" fill="#cbd5e1">Pasang &amp; Config</text>
+              
+              <rect x="128" y="78" width="210" height="40" rx="8" fill="#15254d" stroke="#10b981"/><text x="233" y="96" fill="#34d399" font-weight="700">Quality Control → BAST → Helpdesk Support</text><text x="233" y="110" fill="#e2e8f0">Jaringan Aktif &amp; Terdokumentasi</text>
+            </g>
+            <path d="M110 37 L128 37 M224 37 L242 37 M338 37 L356 37 M401 58 L401 98 L338 98" stroke="#22d3ee" stroke-width="1.8" fill="none"/>
+          </svg>
+        `,
+        explanation: `
+          <p class="mb-3">Dalam perusahaan jasa instalasi jaringan profesional (misalnya <em>PT CyberNet Solusindo</em>), setiap divisi memiliki peran yang saling terintegrasi:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <div class="font-bold text-cyan-400 mb-1">Fase 1: Pra-Proyek (Hari 1–2)</div>
+              <p class="text-slate-300"><strong>Marketing/CS</strong> menerima permintaan pemasangan jaringan kantor. <strong>Network Engineer</strong> melakukan survei lokasi, mengukur jarak antar ruangan, lalu menyusun topologi dan <strong>RAB</strong> untuk disetujui klien (PO/Kontrak).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <div class="font-bold text-cyan-400 mb-1">Fase 2: Persiapan Logistik (Hari 3)</div>
+              <p class="text-slate-300"><strong>Tim Logistik</strong> menyiapkan kabel UTP Cat6, patch panel, switch managed, router MikroTik, pelindung kabel (ducting), serta memastikan alat K3 dan form ceklis siap.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <div class="font-bold text-cyan-400 mb-1">Fase 3: Implementasi &amp; Config (Hari 4–5)</div>
+              <p class="text-slate-300"><strong>Teknisi Lapangan</strong> menarik kabel dengan rapi, memberi label pada setiap ujung kabel, memasang wallmount rack, lalu mengonfigurasi IP Address, DHCP, dan bandwidth management.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/75 border border-slate-800">
+              <div class="font-bold text-emerald-400 mb-1">Fase 4: QC, Handover &amp; Support (Hari 6+)</div>
+              <p class="text-slate-300"><strong>Lead Teknisi</strong> melakukan uji speedtest &amp; ping pada seluruh titik. Klien menandatangani <strong>BAST</strong>, dan tim <strong>NOC/Helpdesk</strong> memantau layanan purna jual.</p>
+            </div>
+          </div>
+        `,
+        example: `
+          <strong class="text-cyan-300">Mengapa Pelabelan Kabel Penting dalam Alur Kerja?</strong> Ketika suatu saat 1 dari 50 komputer terputus, teknisi pemeliharaan dapat langsung menemukan port switch yang bermasalah dalam hitungan detik berkat label kabel dan dokumentasi topologi.
+        `,
+        question: {
+          prompt: 'Siapakah yang bertugas melakukan survei lokasi dan merancang topologi jaringan pada fase pra-proyek di perusahaan TJKT?',
+          options: [
+            'Petugas Keamanan Gedung',
+            'Network Engineer / Surveyor Teknis',
+            'Kurir Pengantar Paket',
+            'Kasir Toko'
+          ],
+          correct: 1,
+          feedback: 'Benar! Network Engineer bertugas menganalisis kebutuhan teknis di lapangan dan merancang topologi serta spesifikasi perangkat jaringan.'
+        }
+      }
+    ];
+
+    const ANIMATION_SCENES = [
+      {
+        step: 'ADEGAN 1 / 6',
+        title: 'Permintaan Klien & Konsultasi Awal',
+        duration: '00:00 - 00:15',
+        narration: 'Klien dari SMK Nusantara menghubungi perusahaan jasa TJKT untuk membangun jaringan internet stabil di Laboratorium Komputer baru berkapasitas 30 unit PC.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="40" y="35" width="160" height="130" rx="14" fill="#0d1936" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="120" cy="78" r="22" fill="#15254d" stroke="#38bdf8" stroke-width="2"/>
+            <text x="120" y="83" text-anchor="middle" fill="#fff" font-size="16">🏫</text>
+            <text x="120" y="118" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans" font-size="12" font-weight="700">SMK NUSANTARA</text>
+            <text x="120" y="136" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="10">"Butuh LAN 30 PC"</text>
+            
+            <path d="M210 100 L290 100" stroke="#22d3ee" stroke-width="3" class="animate-packet"/>
+            <rect x="222" y="72" width="56" height="22" rx="6" fill="#06b6d4" fill-opacity="0.2" stroke="#22d3ee"/>
+            <text x="250" y="86" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="9">ORDER IN</text>
+
+            <rect x="300" y="35" width="160" height="130" rx="14" fill="#0d1936" stroke="#10b981" stroke-width="2"/>
+            <circle cx="380" cy="78" r="22" fill="#15254d" stroke="#10b981" stroke-width="2"/>
+            <text x="380" y="83" text-anchor="middle" fill="#fff" font-size="16">🏢</text>
+            <text x="380" y="118" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans" font-size="12" font-weight="700">PT CYBER TJKT</text>
+            <text x="380" y="136" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="10">Tiket Proyek #01</text>
+          </svg>
+        `
+      },
+      {
+        step: 'ADEGAN 2 / 6',
+        title: 'Survei Lokasi (Site Survey) & Analisis',
+        duration: '00:15 - 00:30',
+        narration: 'Tim teknisi datang ke ruang laboratorium mengukur panjang ruangan (12m x 8m), memeriksa titik sumber listrik, posisi meja siswa, dan jalur masuk kabel ISP.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="60" y="25" width="380" height="155" rx="12" fill="#09132b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="250" y="48" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="11">DENAH LAB KOMPUTER (12m x 8m)</text>
+            <rect x="85" y="65" width="75" height="90" rx="8" fill="#15254d" stroke="#22d3ee"/>
+            <text x="122" y="105" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">RACK SERVER</text>
+            <text x="122" y="122" text-anchor="middle" fill="#22d3ee" font-size="9">Pojok Ruangan</text>
+            
+            <rect x="195" y="65" width="220" height="38" rx="6" fill="#0d1936" stroke="#64748b"/>
+            <text x="305" y="88" text-anchor="middle" fill="#cbd5e1" font-size="10">Baris Meja Komputer 1 - 15</text>
+            <rect x="195" y="117" width="220" height="38" rx="6" fill="#0d1936" stroke="#64748b"/>
+            <text x="305" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10">Baris Meja Komputer 16 - 30</text>
+          </svg>
+        `
+      },
+      {
+        step: 'ADEGAN 3 / 6',
+        title: 'Perancangan Topologi & RAB',
+        duration: '00:30 - 00:45',
+        narration: 'Network Engineer merancang Topologi Star menggunakan 1 Router MikroTik, 2 Switch Gigabit 24-Port, 1 Access Point, dan menghitung kebutuhan 1 box kabel UTP Cat6.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="185" y="20" width="130" height="38" rx="8" fill="#15254d" stroke="#22d3ee" stroke-width="2"/>
+            <text x="250" y="43" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ROUTER MIKROTIK</text>
+            <line x1="250" y1="58" x2="155" y2="95" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="250" y1="58" x2="345" y2="95" stroke="#22d3ee" stroke-width="2"/>
+            <rect x="90" y="95" width="130" height="38" rx="8" fill="#0d1936" stroke="#38bdf8" stroke-width="2"/>
+            <text x="155" y="118" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">SWITCH A (24 Port)</text>
+            <rect x="280" y="95" width="130" height="38" rx="8" fill="#0d1936" stroke="#38bdf8" stroke-width="2"/>
+            <text x="345" y="118" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">SWITCH B (24 Port)</text>
+            <text x="155" y="165" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">PC 01 - PC 15</text>
+            <text x="345" y="165" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">PC 16 - PC 30 + Guru</text>
+          </svg>
+        `
+      },
+      {
+        step: 'ADEGAN 4 / 6',
+        title: 'Instalasi Kabel & Konfigurasi Perangkat',
+        duration: '00:45 - 01:00',
+        narration: 'Teknisi menarik kabel UTP di dalam pelindung cable duct, melakukan crimping RJ45 standar T568B, memasang rack, serta mengatur DHCP & manajemen bandwidth.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="45" y="35" width="190" height="140" rx="12" fill="#0d1936" stroke="#22d3ee" stroke-width="2"/>
+            <text x="140" y="65" text-anchor="middle" fill="#22d3ee" font-family="Plus Jakarta Sans" font-size="12" font-weight="700">INSTALASI FISIK</text>
+            <text x="140" y="92" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ Kabel UTP Cat6 + Ducting</text>
+            <text x="140" y="114" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ Crimping RJ45 T568B</text>
+            <text x="140" y="136" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ Pelabelan Port 01–30</text>
+
+            <rect x="265" y="35" width="190" height="140" rx="12" fill="#0d1936" stroke="#38bdf8" stroke-width="2"/>
+            <text x="360" y="65" text-anchor="middle" fill="#38bdf8" font-family="Plus Jakarta Sans" font-size="12" font-weight="700">KONFIGURASI LOGIS</text>
+            <text x="360" y="92" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ IP Pool 192.168.10.0/24</text>
+            <text x="360" y="114" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ NAT &amp; Firewall Rule</text>
+            <text x="360" y="136" text-anchor="middle" fill="#e2e8f0" font-size="10.5">✓ Limit Bandwidth Siswa</text>
+          </svg>
+        `
+      },
+      {
+        step: 'ADEGAN 5 / 6',
+        title: 'Pengujian & Quality Control (QC)',
+        duration: '01:00 - 01:15',
+        narration: 'Seluruh 30 titik kabel diuji menggunakan LAN Tester (lampu 1-8 menyala berurutan), diikuti uji ping ke gateway dan speedtest pada setiap komputer.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="85" y="30" width="330" height="150" rx="14" fill="#09132b" stroke="#10b981" stroke-width="2"/>
+            <text x="250" y="60" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="12" font-weight="700">HASIL PENGUJIAN QUALITY CONTROL</text>
+            <text x="250" y="90" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-size="11">LAN Tester Pin 1-8 : PASS [100%]</text>
+            <text x="250" y="116" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-size="11">Ping Gateway 8.8.8.8 : Reply 12ms</text>
+            <text x="250" y="142" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="11">30/30 PC Lab : ONLINE &amp; STABIL</text>
+          </svg>
+        `
+      },
+      {
+        step: 'ADEGAN 6 / 6',
+        title: 'Serah Terima (BAST) & Layanan Purna Jual',
+        duration: '01:15 - 01:30',
+        narration: 'Tim menyerahkan dokumen topologi, buku panduan admin lab, dan menandatangani BAST bersama Kepala Lab SMK Nusantara disertai garansi pemeliharaan 6 bulan.',
+        visual: `
+          <svg viewBox="0 0 500 210" class="w-full h-auto">
+            <rect x="95" y="30" width="310" height="150" rx="16" fill="#15254d" stroke="#22d3ee" stroke-width="2.5"/>
+            <text x="250" y="68" text-anchor="middle" fill="#22d3ee" font-size="22">🤝</text>
+            <text x="250" y="100" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans" font-size="14" font-weight="800">PROYEK SELESAI &amp; BAST DITANDATANGANI</text>
+            <text x="250" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11">Dokumentasi Diserahkan • Garansi Support Aktif</text>
+            <rect x="175" y="140" width="150" height="24" rx="12" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/>
+            <text x="250" y="156" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="10" font-weight="700">KLIEN PUAS 100%</text>
+          </svg>
+        `
+      }
+    ];
+
+    const SIMULATION_STAGES = [
+      {
+        stage: 1,
+        title: 'Menerima Permintaan Pelanggan',
+        prompt: 'Anda adalah teknisi di PT Nusantara Net. Kepala SMK Harapan Bangsa menghubungi kantor Anda dan meminta pemasangan jaringan internet untuk laboratorium komputer baru berisi 30 PC. Apa langkah pertama yang paling profesional Anda lakukan?',
+        options: [
+          {
+            text: 'Langsung mengirim tagihan pembayaran penuh sebelum mengetahui kondisi ruangan.',
+            correct: false,
+            reason: 'Belum tepat! Tanpa mengetahui kondisi ruangan dan spesifikasi kebutuhan, perusahaan tidak bisa menentukan biaya maupun perangkat secara akurat.'
+          },
+          {
+            text: 'Mencatat kebutuhan awal klien (jumlah PC, tujuan penggunaan internet, estimasi waktu) dan menjadwalkan survei lokasi.',
+            correct: true,
+            reason: 'Tepat sekali! Mencatat kebutuhan dasar klien secara profesional dan menjadwalkan survei lokasi adalah fondasi awal proses bisnis jasa TJKT.'
+          },
+          {
+            text: 'Langsung membeli 100 meter kabel LAN dan datang memasangnya hari ini juga.',
+            correct: false,
+            reason: 'Kurang tepat! Membeli kabel sebelum mengukur ruangan berisiko salah panjang atau salah kategori kabel.'
+          }
+        ]
+      },
+      {
+        stage: 2,
+        title: 'Melakukan Survei Lokasi (Site Survey)',
+        prompt: 'Anda tiba di ruang Laboratorium Komputer SMK Harapan Bangsa. Hal apa saja yang wajib Anda periksa dan ukur saat survei lokasi?',
+        options: [
+          {
+            text: 'Hanya menanyakan warna cat dinding dan merek kursi siswa.',
+            correct: false,
+            reason: 'Tidak relevan dengan teknis jaringan. Fokus teknisi adalah infrastruktur ruang, kelistrikan, dan jalur kabel.'
+          },
+          {
+            text: 'Mengukur dimensi ruangan, posisi 30 meja PC, titik sumber listrik, jalur masuk internet ISP, serta posisi rack server.',
+            correct: true,
+            reason: 'Luar biasa! Data ukuran ruang, posisi meja, kelistrikan, dan titik terminasi ISP sangat menentukan desain topologi dan keamanan instalasi.'
+          },
+          {
+            text: 'Langsung membongkar plafon sekolah tanpa izin pihak sarana prasarana.',
+            correct: false,
+            reason: 'Berbahaya dan melanggar etika kerja! Survei dilakukan dengan pengamatan, pengukuran, dan koordinasi bersama pihak sekolah.'
+          }
+        ]
+      },
+      {
+        stage: 3,
+        title: 'Menganalisis Kebutuhan Perangkat',
+        prompt: 'Hasil survei: Terdapat 30 PC siswa + 1 PC guru (total 31 perangkat kabel) serta kebutuhan Wi-Fi untuk guru pengajar. Perangkat utama apa yang paling tepat dibutuhkan?',
+        options: [
+          {
+            text: '1 buah Switch 8-Port saja untuk menghubungkan seluruh 31 komputer.',
+            correct: false,
+            reason: 'Port tidak mencukupi! 31 komputer membutuhkan minimal 31 port LAN (ditambah port uplink ke router).'
+          },
+          {
+            text: '1 Router Gateway, 2 buah Switch Managed 24-Port (total 48 port), dan 1 Wireless Access Point.',
+            correct: true,
+            reason: 'Analisis akurat! Dua switch 24-port menyediakan 48 port sehingga mencukupi 31 PC sekaligus menyisakan cadangan port untuk ekspansi masa depan.'
+          },
+          {
+            text: '31 buah Router terpisah untuk masing-masing komputer siswa.',
+            correct: false,
+            reason: 'Sangat tidak efisien dan pemborosan anggaran (over-budget).'
+          }
+        ]
+      },
+      {
+        stage: 4,
+        title: 'Membuat Rancangan Jaringan',
+        prompt: 'Anda menyusun dokumen perencanaan sebelum instalasi dimulai. Topologi jaringan dan dokumen apa yang paling sesuai untuk laboratorium 30 komputer?',
+        options: [
+          {
+            text: 'Topologi Bus menggunakan kabel coaxial agar hemat biaya.',
+            correct: false,
+            reason: 'Topologi Bus sudah usang dan jika kabel utama putus maka seluruh laboratorium akan lumpuh.'
+          },
+          {
+            text: 'Topologi Star terpusat pada rack switch, disertai denah jalur kabel, skema IP Address, dan Rencana Anggaran Biaya (RAB).',
+            correct: true,
+            reason: 'Sempurna! Topologi Star memudahkan manajemen serta troubleshooting tiap komputer, sementara denah, skema IP, dan RAB menjadi acuan resmi proyek.'
+          },
+          {
+            text: 'Menghubungkan seluruh komputer secara Ad-Hoc tanpa kabel dan tanpa perencanaan IP.',
+            correct: false,
+            reason: 'Jaringan Ad-Hoc tidak stabil untuk 30 PC laboratorium dan menyulitkan kontrol guru.'
+          }
+        ]
+      },
+      {
+        stage: 5,
+        title: 'Menentukan Alat dan Bahan',
+        prompt: 'RAB telah disetujui pihak sekolah. Anda menyiapkan logistik di gudang perusahaan. Paket alat dan bahan mana yang lengkap dan sesuai standar K3?',
+        options: [
+          {
+            text: 'Kabel UTP Cat6, konektor RJ45, cable duct/pelindung kabel, wallmount rack, Crimping Tool, LAN Tester, label kabel, dan perlengkapan K3.',
+            correct: true,
+            reason: 'Tepat! Pelindung kabel (ducting), label kabel, alat crimping & tester, serta APD K3 menjamin kerapian, keselamatan, dan kemudahan perawatan.'
+          },
+          {
+            text: 'Kabel telepon 2-pin, gunting kertas, dan lakban hitam biasa.',
+            correct: false,
+            reason: 'Salah standar! Jaringan komputer modern memerlukan kabel UTP minimal Cat5e/Cat6 dengan konektor RJ45 dan Crimping Tool.'
+          },
+          {
+            text: 'Hanya membawa obeng minus tanpa kabel maupun alat pengujian.',
+            correct: false,
+            reason: 'Pekerjaan instalasi tidak dapat dilakukan tanpa bahan jaringan dan alat ukur.'
+          }
+        ]
+      },
+      {
+        stage: 6,
+        title: 'Melaksanakan Instalasi',
+        prompt: 'Saat proses instalasi di laboratorium berlangsung, bagaimana prosedur kerja teknisi yang benar?',
+        options: [
+          {
+            text: 'Membiarkan kabel berserakan di lantai agar cepat selesai.',
+            correct: false,
+            reason: 'Berbahaya! Kabel di lantai berisiko terinjak, putus, dan membahayakan keselamatan siswa (melanggar K3).'
+          },
+          {
+            text: 'Memasang kabel di dalam ducting dengan rapi, crimping standar T568B, memberi label tiap port, serta mengonfigurasi Router & DHCP Server.',
+            correct: true,
+            reason: 'Profesional! Kerapian jalur kabel, standar pengkabelan T568B, pelabelan port, dan konfigurasi IP/DHCP yang terstruktur adalah ciri teknisi andal.'
+          },
+          {
+            text: 'Mengatur IP Address yang sama persis pada ke-30 komputer.',
+            correct: false,
+            reason: 'Akan menyebabkan IP Address Conflict sehingga komputer tidak dapat terhubung ke jaringan.'
+          }
+        ]
+      },
+      {
+        stage: 7,
+        title: 'Melakukan Pengujian (Testing & QC)',
+        prompt: 'Seluruh kabel dan perangkat telah terpasang. Bagaimana cara memastikan bahwa seluruh jaringan laboratorium siap digunakan?',
+        options: [
+          {
+            text: 'Langsung pulang karena lampu indikator switch sudah berkedip.',
+            correct: false,
+            reason: 'Lampu berkedip belum menjamin konfigurasi IP, gateway, dan akses internet di semua komputer berjalan lancar.'
+          },
+          {
+            text: 'Menguji setiap kabel dengan LAN Tester, cek ping antar PC & ke internet pada seluruh 30 PC, serta uji kecepatan (speedtest).',
+            correct: true,
+            reason: 'Sangat teliti! Pengujian menyeluruh dari lapisan fisik (LAN Tester) hingga lapisan jaringan/aplikasi (Ping & Speedtest) menjamin kualitas 100%.'
+          },
+          {
+            text: 'Hanya menguji 1 komputer paling depan lalu menganggap 29 komputer lainnya pasti normal.',
+            correct: false,
+            reason: 'Tidak memenuhi standar Quality Control. Setiap titik node wajib diuji.'
+          }
+        ]
+      },
+      {
+        stage: 8,
+        title: 'Menyerahkan Hasil Pekerjaan',
+        prompt: 'Ke-30 komputer laboratorium sudah online dengan stabil! Apa tahapan penutup proyek sebelum Anda meninggalkan sekolah?',
+        options: [
+          {
+            text: 'Menyerahkan dokumentasi topologi & daftar IP/password admin, memberi briefing ke pengurus lab, dan menandatangani BAST.',
+            correct: true,
+            reason: 'Misi Selesai dengan Sempurna! Dokumentasi lengkap, serah terima resmi (BAST), dan informasi garansi layanan purna jual menutup proyek secara profesional.'
+          },
+          {
+            text: 'Menghapus semua catatan konfigurasi router agar sekolah selalu bergantung pada Anda.',
+            correct: false,
+            reason: 'Melanggar etika profesi TI! Klien berhak mendapatkan dokumentasi sistem yang mereka bayar.'
+          },
+          {
+            text: 'Meninggalkan lokasi tanpa melapor kepada Kepala Sekolah atau pengurus lab.',
+            correct: false,
+            reason: 'Tanpa serah terima dan BAST, proyek belum dianggap selesai secara administratif.'
+          }
+        ]
+      }
+    ];
+
+    const GAME1_TERMS = [
+      {
+        clue: 'Perusahaan atau penyedia jasa layanan sambungan internet ke rumah, sekolah, maupun perkantoran.',
+        answer: 'ISP',
+        options: ['ISP', 'LAN Tester', 'UTP', 'Crimping']
+      },
+      {
+        clue: 'Dokumen resmi yang ditandatangani klien dan perusahaan jasa TJKT sebagai bukti pekerjaan instalasi telah selesai dan diterima.',
+        answer: 'BAST',
+        options: ['RAB', 'BAST', 'DHCP', 'SSID']
+      },
+      {
+        clue: 'Perjanjian tingkat layanan antara penyedia jasa jaringan dan pelanggan yang menjamin persentase uptime serta kecepatan penanganan gangguan.',
+        answer: 'SLA',
+        options: ['VLAN', 'SLA', 'BIOS', 'RJ45']
+      },
+      {
+        clue: 'Fasilitas khusus berkeamanan tinggi dengan pendingin dan daya cadangan 24 jam untuk menempatkan ratusan server dan layanan cloud.',
+        answer: 'Data Center',
+        options: ['Access Point', 'Repeater', 'Data Center', 'Hub']
+      },
+      {
+        clue: 'Dokumen rincian perkiraan biaya perangkat, material kabel, dan jasa teknisi yang diajukan kepada klien sebelum proyek dimulai.',
+        answer: 'RAB',
+        options: ['RAB', 'Ping', 'Firewall', 'IP Public']
+      },
+      {
+        clue: 'Kegiatan memeriksa kondisi ruangan, mengukur panjang jalur kabel, dan mengecek kelistrikan di lokasi pelanggan sebelum membuat desain jaringan.',
+        answer: 'Site Survey',
+        options: ['Troubleshooting', 'Site Survey', 'Booting', 'Formatting']
+      }
+    ];
+
+    const GAME2_PAIRS = [
+      { id: 'p1', business: 'Internet Service Provider (ISP)', service: 'Menyediakan akses bandwidth internet fiber optik bulanan untuk pelanggan' },
+      { id: 'p2', business: 'Jasa Instalasi Jaringan', service: 'Melakukan penarikan kabel LAN, pemasangan rack switch, dan titik Wi-Fi gedung' },
+      { id: 'p3', business: 'Data Center & Cloud', service: 'Menyewakan server virtual (VPS), colocation rak server, dan penyimpanan awan' },
+      { id: 'p4', business: 'Jasa Pemeliharaan (Maintenance)', service: 'Melakukan perawatan rutin jaringan, audit keamanan, dan pembaruan perangkat berkala' },
+      { id: 'p5', business: 'Jasa Konfigurasi Server', service: 'Mengatur sistem operasi server, DNS, Web Server, MikroTik routing, dan firewall' }
+    ];
+
+    const GAME3_STEPS = [
+      'Identifikasi Kebutuhan Pelanggan',
+      'Perencanaan Pekerjaan & RAB',
+      'Pengadaan Alat dan Bahan',
+      'Pelaksanaan Pekerjaan Instalasi',
+      'Pengujian Hasil Pekerjaan (QC)',
+      'Serah Terima Pekerjaan (BAST)',
+      'Pemeliharaan dan Layanan Pelanggan'
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Pengertian proses bisnis dalam bidang Teknik Jaringan Komputer dan Telekomunikasi (TJKT) yang paling tepat adalah...',
+        options: [
+          'Kegiatan merakit komputer hanya untuk hobi pribadi',
+          'Serangkaian aktivitas terstruktur dan terukur untuk menghasilkan produk atau layanan jaringan yang bernilai bagi pelanggan',
+          'Proses menjual perangkat keras bekas tanpa memberikan garansi',
+          'Kegiatan memperbaiki kabel putus tanpa perencanaan dan dokumentasi'
+        ],
+        correct: 1,
+        explanation: 'Proses bisnis adalah rangkaian langkah kerja terstruktur yang mengubah input kebutuhan pelanggan menjadi layanan/produk jaringan yang bernilai.'
+      },
+      {
+        q: 'Perusahaan seperti Telkom Indonesia, Biznet, dan MyRepublic yang menyediakan layanan sambungan internet kepada masyarakat termasuk jenis usaha...',
+        options: [
+          'Jasa Desain Grafis',
+          'Internet Service Provider (ISP)',
+          'Toko Retail Aksesoris',
+          'Perakitan PC Gaming'
+        ],
+        correct: 1,
+        explanation: 'ISP (Internet Service Provider) adalah badan usaha yang menyediakan layanan akses internet kepada pelanggan individu maupun institusi.'
+      },
+      {
+        q: 'Sebuah kantor cabang baru membutuhkan pemasangan 45 titik kabel LAN UTP Cat6, pemasangan wallmount rack, dan 3 Access Point. Jenis usaha TJKT yang menangani pekerjaan ini adalah...',
+        options: [
+          'Jasa Instalasi Jaringan Komputer',
+          'Penyedia Layanan TV Kabel Analog',
+          'Jasa Pengetikan Dokumen',
+          'Distributor Tinta Printer'
+        ],
+        correct: 0,
+        explanation: 'Jasa Instalasi Jaringan Komputer berfokus pada pembangunan infrastruktur fisik dan logis jaringan lokal (LAN/WLAN) di lokasi klien.'
+      },
+      {
+        q: 'Manakah yang merupakan contoh layanan dari usaha Data Center dan Cloud?',
+        options: [
+          'Mengganti pasta prosesor laptop siswa',
+          'Penyewaan server virtual (VPS), colocation server, dan cloud storage dengan jaminan daya 24 jam',
+          'Menjual kabel HDMI di toko elektronik',
+          'Memasang antena radio FM'
+        ],
+        correct: 1,
+        explanation: 'Data Center dan layanan Cloud menyediakan infrastruktur komputasi, penyimpanan data online, dan penempatan server berstandar tinggi.'
+      },
+      {
+        q: 'Salah satu karakteristik utama bisnis jasa TJKT adalah adanya SLA. Kepanjangan dan fungsi dari SLA adalah...',
+        options: [
+          'System Local Area; untuk mengatur warna kabel jaringan',
+          'Service Level Agreement; perjanjian tingkat layanan mengenai standar keandalan dan waktu penanganan gangguan',
+          'Server Linux Application; aplikasi untuk mengedit foto',
+          'Speed Line Access; kabel khusus untuk printer'
+        ],
+        correct: 1,
+        explanation: 'Service Level Agreement (SLA) adalah kontrak komitmen kualitas layanan purna jual antara penyedia jasa TI dan pelanggan.'
+      },
+      {
+        q: 'Urutan 3 tahapan awal yang benar dalam proses bisnis proyek jaringan komputer adalah...',
+        options: [
+          'Pelaksanaan pekerjaan → Pengujian → Serah terima',
+          'Identifikasi kebutuhan pelanggan → Perencanaan pekerjaan → Pengadaan alat dan bahan',
+          'Pengadaan alat → Serah terima → Identifikasi kebutuhan',
+          'Pemeliharaan → Pengujian → Perencanaan pekerjaan'
+        ],
+        correct: 1,
+        explanation: 'Proyek profesional selalu dimulai dari Identifikasi kebutuhan pelanggan, dilanjutkan Perencanaan (topologi & RAB), lalu Pengadaan alat dan bahan.'
+      },
+      {
+        q: 'Apa tujuan utama dilakukannya survei lokasi (site survey) pada tahap identifikasi kebutuhan pelanggan?',
+        options: [
+          'Mengetahui ukuran ruangan, titik kelistrikan, jalur kabel, dan kondisi lapangan agar perencanaan akurat',
+          'Meminta pembayaran uang muka sebelum kontrak dibuat',
+          'Menguji kecepatan internet menggunakan komputer pribadi pelanggan',
+          'Menghitung jumlah jendela kaca di gedung pelanggan'
+        ],
+        correct: 0,
+        explanation: 'Site survey memastikan data lapangan akurat sehingga estimasi panjang kabel, penempatan perangkat, dan biaya (RAB) tepat.'
+      },
+      {
+        q: 'Alat ukur yang digunakan teknisi pada tahap pengujian untuk memastikan ke-8 pin kabel UTP RJ45 terhubung dengan benar adalah...',
+        options: [
+          'Multimeter Analog',
+          'LAN Cable Tester',
+          'Obeng Kembang',
+          'Solder Listrik'
+        ],
+        correct: 1,
+        explanation: 'LAN Cable Tester digunakan untuk memverifikasi urutan pin dan kontinuitas sambungan kabel UTP setelah proses crimping.'
+      },
+      {
+        q: 'Pada tahap Serah Terima Pekerjaan di perusahaan TJKT, dokumen apa yang wajib ditandatangani oleh perwakilan perusahaan dan klien?',
+        options: [
+          'Kartu Pelajar',
+          'Berita Acara Serah Terima (BAST)',
+          'Daftar Hadir Rapat',
+          'Faktur Pajak Kendaraan'
+        ],
+        correct: 1,
+        explanation: 'Berita Acara Serah Terima (BAST) menandai bahwa seluruh hasil instalasi telah diuji, berfungsi baik, dan resmi diserahkan kepada klien.'
+      },
+      {
+        q: 'Mengapa dokumentasi topologi jaringan dan pelabelan kabel sangat penting dalam alur kerja perusahaan TJKT?',
+        options: [
+          'Hanya sebagai hiasan dinding ruang server',
+          'Mempermudah tim pemeliharaan (maintenance) melacak dan memperbaiki gangguan jaringan secara cepat di masa depan',
+          'Agar kabel terlihat lebih berat',
+          'Supaya pelanggan tidak bisa mengoperasikan komputernya'
+        ],
+        correct: 1,
+        explanation: 'Dokumentasi dan pelabelan port memudahkan teknisi saat tahap pemeliharaan dan troubleshooting ketika terjadi kendala teknis.'
+      }
+    ];
+
+    // ---------------------------------------------------------------------
+    // 3. LOGIN, NAVIGATION & PROGRESS CALCULATION
+    // ---------------------------------------------------------------------
+    document.getElementById('student-class').addEventListener('change', function () {
+      const customWrap = document.getElementById('custom-class-wrapper');
+      if (this.value === 'LAINNYA') {
+        customWrap.classList.remove('hidden');
+      } else {
+        customWrap.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('student-name').value.trim();
+      const classSelect = document.getElementById('student-class').value;
+      const customClassInput = document.getElementById('custom-class').value.trim();
+
+      if (!nameInput) {
+        showToast('Silakan masukkan Nama Lengkap terlebih dahulu.', 'error');
+        return;
+      }
+
+      const finalClass = classSelect === 'LAINNYA' ? (customClassInput || 'X TJKT') : classSelect;
+      state.student.name = nameInput;
+      state.student.className = finalClass;
+      saveState();
+
+      enterApp();
+      showToast(`Selamat bertugas, Teknisi ${nameInput}!`, 'success');
+    });
+
+    function enterApp() {
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('display-student-name').textContent = state.student.name;
+      document.getElementById('display-student-class').textContent = state.student.className;
+      document.getElementById('avatar-initials').textContent = state.student.name.charAt(0).toUpperCase();
+      renderSidebar();
+      updateProgressUI();
+      navigateTo(state.activeView || 'dashboard');
+    }
+
+    function logoutStudent() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      document.getElementById('student-name').value = state.student.name;
+    }
+
+    function resetAllProgress() {
+      const keepStudent = { ...state.student };
+      state = JSON.parse(JSON.stringify(defaultState));
+      state.student = keepStudent;
+      saveState();
+      renderSidebar();
+      navigateTo('dashboard');
+      showToast('Seluruh progres belajar telah direset ke 0%.', 'info');
+    }
+
+    function calculateProgress() {
+      let points = 0;
+      const totalPoints = 12; // 1 komp + 5 materi + 1 video + 1 sim + 1 games + 1 studi + 1 eval + 1 refl
+
+      if (state.completed.kompetensi) points += 1;
+      points += state.completed.materi.filter(Boolean).length;
+      if (state.completed.video) points += 1;
+      if (state.completed.simulasi) points += 1;
+      if (state.completed.games.done1 && state.completed.games.done2 && state.completed.games.done3) points += 1;
+      if (state.completed.studiKasus) points += 1;
+      if (state.completed.evaluasi) points += 1;
+      if (state.completed.refleksi) points += 1;
+
+      return Math.round((points / totalPoints) * 100);
+    }
+
+    function updateProgressUI() {
+      const pct = calculateProgress();
+      const bar = document.getElementById('header-progress-bar');
+      const txt = document.getElementById('header-progress-text');
+      const rank = document.getElementById('rank-badge');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${pct}%`;
+      if (rank) {
+        if (pct === 100) rank.textContent = 'Master Network Tech';
+        else if (pct >= 60) rank.textContent = 'Pro Technician';
+        else if (pct >= 25) rank.textContent = 'Field Technician';
+        else rank.textContent = 'Junior Tech';
+      }
+      renderSidebar();
+    }
+
+    function isModuleDone(key) {
+      if (!key) return false;
+      if (key === 'materi') return state.completed.materi.every(Boolean);
+      if (key === 'games') return state.completed.games.done1 && state.completed.games.done2 && state.completed.games.done3;
+      return Boolean(state.completed[key]);
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('nav-items-container');
+      if (!container) return;
+      container.innerHTML = MENU_ITEMS.map(item => {
+        const active = state.activeView === item.id;
+        const done = isModuleDone(item.badgeKey);
+        return `
+          <button type="button" onclick="navigateTo('${item.id}')"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+              active
+                ? 'bg-gradient-to-r from-cyan-500/20 to-blue-600/20 text-cyan-300 border border-cyan-400/40 shadow-sm'
+                : 'text-slate-300 hover:bg-navy-900 hover:text-white border border-transparent'
+            }">
+            <span class="flex items-center gap-3 truncate">
+              <span class="text-base">${item.icon}</span>
+              <span class="truncate">${item.label}</span>
+            </span>
+            ${done ? '<span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] flex items-center justify-center shrink-0">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleMobileMenu(force) {
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isOpen = typeof force === 'boolean' ? force : sidebar.classList.contains('-translate-x-full');
+      if (isOpen) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileMenu());
+
+    function navigateTo(viewId) {
+      state.activeView = viewId;
+      saveState();
+      toggleMobileMenu(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const main = document.getElementById('main-content');
+      main.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'view-enter space-y-6';
+
+      switch (viewId) {
+        case 'dashboard': wrapper.innerHTML = renderDashboardView(); break;
+        case 'kompetensi': wrapper.innerHTML = renderKompetensiView(); break;
+        case 'materi': wrapper.innerHTML = renderMateriView(); break;
+        case 'video': wrapper.innerHTML = renderVideoView(); break;
+        case 'simulasi': wrapper.innerHTML = renderSimulasiView(); break;
+        case 'game': wrapper.innerHTML = renderGameView(); initActiveGame(); break;
+        case 'studikasus': wrapper.innerHTML = renderStudiKasusView(); break;
+        case 'evaluasi': wrapper.innerHTML = renderEvaluasiView(); break;
+        case 'refleksi': wrapper.innerHTML = renderRefleksiView(); break;
+        default: wrapper.innerHTML = renderDashboardView();
+      }
+
+      main.appendChild(wrapper);
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. VIEW RENDERERS
+    // ---------------------------------------------------------------------
+
+    // --- 4.1 DASHBOARD / MENU UTAMA ---
+    function renderDashboardView() {
+      const pct = calculateProgress();
+      const materiCount = state.completed.materi.filter(Boolean).length;
+      const gameCount = [state.completed.games.done1, state.completed.games.done2, state.completed.games.done3].filter(Boolean).length;
+
+      const cards = [
+        { id: 'kompetensi', icon: '🎯', title: 'Kompetensi Pembelajaran', desc: 'Identitas media, Capaian Pembelajaran, dan 7 Tujuan Pembelajaran TJKT.', status: state.completed.kompetensi ? 'Dipahami' : 'Belum Dibaca', done: state.completed.kompetensi },
+        { id: 'materi', icon: '📘', title: 'Materi Pembelajaran (5 Bab)', desc: 'Pengertian proses bisnis, 7 jenis usaha TJKT, karakteristik, tahapan, & alur kerja.', status: `${materiCount}/5 Materi Selesai`, done: materiCount === 5 },
+        { id: 'video', icon: '🎬', title: 'Video & Animasi Pembelajaran', desc: 'Visualisasi animasi alur proyek instalasi jaringan komputer dari awal hingga BAST.', status: state.completed.video ? 'Selesai Ditonton' : 'Siap Diputar', done: state.completed.video },
+        { id: 'simulasi', icon: '🛠️', title: 'Simulasi Proses Bisnis', desc: 'Misi interaktif 8 tahap sebagai teknisi instalasi jaringan lab 30 komputer.', status: state.completed.simulasi ? 'Misi Tuntas' : `Tahap ${state.simStep + 1}/8`, done: state.completed.simulasi },
+        { id: 'game', icon: '🎮', title: 'Game Edukasi (3 Permainan)', desc: 'Tebak Istilah TJKT, Cocokkan Usaha & Layanan, dan Susun Urutan Proses Bisnis.', status: `${gameCount}/3 Game Tuntas`, done: gameCount === 3 },
+        { id: 'studikasus', icon: '🔍', title: 'Studi Kasus Troubleshooting', desc: 'Analisis gangguan internet kantor, tentukan solusi, alat, pengujian, & laporan.', status: state.completed.studiKasus ? 'Laporan Selesai' : 'Menunggu Analisis', done: state.completed.studiKasus },
+        { id: 'evaluasi', icon: '📝', title: 'Evaluasi Akhir (10 Soal)', desc: 'Uji pemahaman pilihan ganda dengan skor otomatis (KKM 75) & pembahasan lengkap.', status: state.quiz.submitted ? `Nilai: ${state.quiz.score}/100` : 'Belum Dikerjakan', done: state.completed.evaluasi },
+        { id: 'refleksi', icon: '💡', title: 'Refleksi & Rapor Belajar', desc: 'Refleksi pembelajaran dan cetak ringkasan hasil belajar untuk guru.', status: state.completed.refleksi ? 'Tersimpan' : 'Belum Diisi', done: state.completed.refleksi }
+      ];
+
+      return `
+        <!-- Hero Mission Banner -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-cyan-400/30">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-mono">
+                <span>BRIEFING MISI TEKNISI</span> • <span>${state.student.className}</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                Selamat Datang, <span class="text-cyan-400">${state.student.name}</span>!
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Hari ini Anda bertugas sebagai <strong>Teknisi Junior Perusahaan Jasa TJKT</strong>. Pelajari seluruh standar proses bisnis industri jaringan komputer dan selesaikan setiap modul di bawah ini.
+              </p>
+            </div>
+
+            <div class="bg-navy-950/90 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 min-w-[240px] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-slate-400">TOTAL PROGRES</span>
+                <span class="font-mono text-xl font-extrabold text-cyan-400">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+              <button type="button" onclick="navigateTo('materi')"
+                class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+                Lanjutkan Belajar →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Menu Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          ${cards.map(c => `
+            <button type="button" onclick="navigateTo('${c.id}')"
+              class="glass-panel glass-card-hover rounded-2xl p-5 text-left flex flex-col justify-between gap-4 cursor-pointer group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="w-11 h-11 rounded-xl bg-navy-900 border border-cyan-500/25 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                    ${c.icon}
+                  </span>
+                  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full ${
+                    c.done ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-300 border border-slate-700'
+                  }">
+                    ${c.status}
+                  </span>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-white group-hover:text-cyan-300 transition">${c.title}</h3>
+                  <p class="mt-1 text-xs text-slate-400 leading-relaxed">${c.desc}</p>
+                </div>
+              </div>
+              <div class="text-xs font-mono text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition">
+                <span>Buka Modul</span> <span>→</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // --- 4.2 KOMPETENSI PEMBELAJARAN ---
+    function renderKompetensiView() {
+      const tujuan = [
+        'Menjelaskan pengertian proses bisnis secara tepat dan kontekstual.',
+        'Mengidentifikasi ruang lingkup bisnis di bidang Teknik Jaringan Komputer dan Telekomunikasi (TJKT).',
+        'Menjelaskan berbagai jenis usaha dalam bidang jaringan komputer dan telekomunikasi (ISP, instalasi, maintenance, server, teknisi, telekomunikasi, data center/cloud).',
+        'Mengidentifikasi 7 tahapan proses bisnis dalam layanan teknologi jaringan.',
+        'Menjelaskan alur kerja perusahaan jasa TJKT dari penerimaan order hingga layanan purna jual.',
+        'Menganalisis kebutuhan pelanggan berdasarkan survei teknis dan permasalahan jaringan.',
+        'Menyusun alur proses bisnis sederhana di bidang TJKT secara sistematis.'
+      ];
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Kurikulum Merdeka • Fase E</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Kompetensi Pembelajaran</h2>
+            </div>
+            <button type="button" onclick="completeKompetensi()"
+              class="px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer ${
+                state.completed.kompetensi
+                  ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-300'
+                  : 'bg-cyan-500 hover:bg-cyan-400 text-navy-950'
+              }">
+              ${state.completed.kompetensi ? '✓ Kompetensi Telah Dipahami' : 'Tandai Sudah Memahami'}
+            </button>
+          </div>
+
+          <!-- Identitas Media Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">JENJANG / KELAS</div>
+              <div class="text-sm font-bold text-white mt-0.5">SMK / Kelas X</div>
+            </div>
+            <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">MATA PELAJARAN</div>
+              <div class="text-sm font-bold text-cyan-300 mt-0.5">Dasar-Dasar TJKT</div>
+            </div>
+            <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">ELEMEN MATERI</div>
+              <div class="text-sm font-bold text-white mt-0.5">Proses Bisnis TJKT</div>
+            </div>
+            <div class="bg-navy-950/80 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] font-mono text-slate-400">TARGET KKM</div>
+              <div class="text-sm font-bold text-emerald-400 mt-0.5">Nilai Minimal 75</div>
+            </div>
+          </div>
+
+          <!-- Capaian Pembelajaran -->
+          <div class="bg-navy-900/90 border border-cyan-500/25 rounded-2xl p-5">
+            <h3 class="font-display font-bold text-cyan-300 text-base mb-2">Capaian Pembelajaran (CP)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pada akhir fase E, peserta didik mampu memahami proses bisnis pada bidang teknik jaringan komputer dan telekomunikasi, meliputi perencanaan, analisis kebutuhan pelanggan, strategi implementasi (instalasi dan konfigurasi), serta pelayanan pelanggan sebagai bagian dari budaya kerja profesional.
+            </p>
+          </div>
+
+          <!-- 7 Tujuan Pembelajaran -->
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-white text-lg">7 Tujuan Pembelajaran</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${tujuan.map((tp, idx) => `
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-navy-950/75 border border-slate-800">
+                  <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    0${idx + 1}
+                  </span>
+                  <p class="text-sm text-slate-200 leading-relaxed">${tp}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="navigateTo('materi')"
+              class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-bold text-sm transition cursor-pointer">
+              Lanjut ke Materi Pembelajaran →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function completeKompetensi() {
+      state.completed.kompetensi = true;
+      saveState();
+      navigateTo('kompetensi');
+      showToast('Kompetensi Pembelajaran ditandai selesai!', 'success');
+    }
+
+    // --- 4.3 MATERI PEMBELAJARAN (5 BAB INTERAKTIF) ---
+    let activeMateriIdx = 0;
+
+    function renderMateriView() {
+      const m = MATERI_DATA[activeMateriIdx];
+      const isDone = state.completed.materi[activeMateriIdx];
+
+      return `
+        <div class="space-y-6">
+          <!-- Materi Tabs -->
+          <div class="glass-panel rounded-2xl p-3 flex flex-wrap gap-2">
+            ${MATERI_DATA.map((item, i) => `
+              <button type="button" onclick="selectMateri(${i})"
+                class="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 cursor-pointer ${
+                  activeMateriIdx === i
+                    ? 'bg-cyan-500 text-navy-950 font-bold shadow-md shadow-cyan-500/20'
+                    : 'bg-navy-900/90 text-slate-300 hover:bg-navy-800 border border-slate-800'
+                }">
+                <span class="truncate">${item.badge}: ${item.title.split(' ').slice(0, 2).join(' ')}</span>
+                ${state.completed.materi[i] ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 text-[10px]">✓</span>' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Active Materi Card -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono text-cyan-400 font-bold">${m.badge}</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">${m.title}</h2>
+                <p class="text-sm text-slate-400 mt-1">${m.subtitle}</p>
+              </div>
+              <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-mono ${
+                isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
+              }">
+                ${isDone ? '✓ Materi Selesai' : 'Jawab Cek Pemahaman'}
+              </span>
+            </div>
+
+            <!-- Technical SVG Diagram -->
+            <div>
+              <div class="text-xs font-mono text-slate-400 mb-2">VISUALISASI KONSEP</div>
+              ${m.svg}
+            </div>
+
+            <!-- Main Explanation -->
+            <div class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              ${m.explanation}
+            </div>
+
+            <!-- Real-world Example Callout -->
+            <div class="bg-cyan-950/35 border border-cyan-400/30 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <div class="font-mono text-xs text-cyan-400 font-bold mb-1">💡 CONTOH NYATA DI INDUSTRI</div>
+              ${m.example}
+            </div>
+
+            <!-- Mini Comprehension Check -->
+            <div class="bg-navy-950/90 border border-cyan-500/25 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">CEK PEMAHAMAN</span>
+                <span class="text-xs text-slate-400">Pilih jawaban yang tepat untuk menyelesaikan materi ini</span>
+              </div>
+              <p class="font-semibold text-white text-sm sm:text-base">${m.question.prompt}</p>
+              <div class="space-y-2" id="materi-options">
+                ${m.question.options.map((opt, oIdx) => `
+                  <button type="button" onclick="answerMateriQuestion(${activeMateriIdx}, ${oIdx})"
+                    class="w-full text-left p-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 hover:border-cyan-400/50 text-xs sm:text-sm text-slate-200 transition flex items-start gap-3 cursor-pointer">
+                    <span class="w-6 h-6 rounded-lg bg-slate-800 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                      ${String.fromCharCode(65 + oIdx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div id="materi-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- Prev / Next Materi Navigation -->
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="selectMateri(${Math.max(0, activeMateriIdx - 1)})" ${activeMateriIdx === 0 ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-slate-300 disabled:opacity-40 hover:border-cyan-400/50 cursor-pointer">
+                ← Materi Sebelumnya
+              </button>
+              ${activeMateriIdx < MATERI_DATA.length - 1
+                ? `<button type="button" onclick="selectMateri(${activeMateriIdx + 1})" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm cursor-pointer">Materi Berikutnya →</button>`
+                : `<button type="button" onclick="navigateTo('video')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-navy-950 font-bold text-sm cursor-pointer">Lanjut ke Video Animasi →</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMateri(idx) {
+      activeMateriIdx = idx;
+      navigateTo('materi');
+    }
+
+    function answerMateriQuestion(mIdx, oIdx) {
+      const m = MATERI_DATA[mIdx];
+      const fb = document.getElementById('materi-feedback');
+      fb.classList.remove('hidden');
+
+      if (oIdx === m.question.correct) {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-950/80 border border-emerald-400/50 text-emerald-100';
+        fb.innerHTML = `<strong>✓ Jawaban Benar!</strong> ${m.question.feedback}`;
+        state.completed.materi[mIdx] = true;
+        saveState();
+        showToast(`${m.badge} berhasil diselesaikan!`, 'success');
+      } else {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-950/80 border border-rose-400/50 text-rose-100';
+        fb.innerHTML = `<strong>✕ Kurang Tepat.</strong> Coba baca kembali penjelasan materi di atas dan pilih opsi yang paling sesuai dengan standar proses bisnis TJKT.`;
+      }
+    }
+
+    // --- 4.4 VIDEO / ANIMASI PEMBELAJARAN ---
+    let animSceneIdx = 0;
+    let animTimer = null;
+    let animPlaying = false;
+
+    function renderVideoView() {
+      const scene = ANIMATION_SCENES[animSceneIdx];
+      const progressPct = Math.round(((animSceneIdx + 1) / ANIMATION_SCENES.length) * 100);
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-mono text-cyan-400">ANIMASI VISUAL INTERAKTIF</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Alur Kerja Proyek Instalasi Jaringan</h2>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-mono ${
+              state.completed.video ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/15 text-cyan-300'
+            }">
+              ${state.completed.video ? '✓ Animasi Selesai' : scene.step}
+            </span>
+          </div>
+
+          <!-- Animated Viewport Stage -->
+          <div class="bg-navy-950 border border-cyan-500/30 rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span class="text-cyan-400 font-bold">${scene.step}: ${scene.title}</span>
+              <span>${scene.duration}</span>
+            </div>
+
+            <div class="bg-navy-900/60 border border-slate-800 rounded-xl p-3 sm:p-5 flex items-center justify-center min-h-[220px]">
+              ${scene.visual}
+            </div>
+
+            <!-- Narration Subtitle Box -->
+            <div class="bg-navy-900 border-l-4 border-cyan-400 rounded-r-xl p-4">
+              <div class="text-[11px] font-mono text-cyan-400 uppercase mb-1">Narasi Teknisi:</div>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">"${scene.narration}"</p>
+            </div>
+
+            <!-- Timeline Scrubber -->
+            <div class="space-y-2">
+              <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="prevAnimScene()" ${animSceneIdx === 0 ? 'disabled' : ''}
+                    class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 disabled:opacity-40 text-xs font-bold text-white cursor-pointer">
+                    ⏮ Sebelumnya
+                  </button>
+                  <button type="button" onclick="toggleAnimPlay()"
+                    class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-xs sm:text-sm cursor-pointer">
+                    ${animPlaying ? '⏸ Jeda Animasi' : '▶ Putar Otomatis'}
+                  </button>
+                  <button type="button" onclick="nextAnimScene()" ${animSceneIdx === ANIMATION_SCENES.length - 1 ? 'disabled' : ''}
+                    class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 disabled:opacity-40 text-xs font-bold text-white cursor-pointer">
+                    Berikutnya ⏭
+                  </button>
+                </div>
+
+                <button type="button" onclick="markVideoComplete()"
+                  class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold cursor-pointer">
+                  ✓ Tandai Selesai &amp; Lanjut Simulasi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function prevAnimScene() {
+      stopAnimTimer();
+      if (animSceneIdx > 0) animSceneIdx--;
+      navigateTo('video');
+    }
+
+    function nextAnimScene() {
+      if (animSceneIdx < ANIMATION_SCENES.length - 1) {
+        animSceneIdx++;
+        if (animSceneIdx === ANIMATION_SCENES.length - 1) {
+          state.completed.video = true;
+          saveState();
+        }
+        navigateTo('video');
+      } else {
+        stopAnimTimer();
+      }
+    }
+
+    function toggleAnimPlay() {
+      if (animPlaying) {
+        stopAnimTimer();
+        navigateTo('video');
+      } else {
+        animPlaying = true;
+        if (animSceneIdx === ANIMATION_SCENES.length - 1) animSceneIdx = 0;
+        navigateTo('video');
+        animTimer = setInterval(() => {
+          if (animSceneIdx < ANIMATION_SCENES.length - 1) {
+            animSceneIdx++;
+            if (animSceneIdx === ANIMATION_SCENES.length - 1) {
+              state.completed.video = true;
+              saveState();
+              stopAnimTimer();
+            }
+            if (state.activeView === 'video') navigateTo('video');
+          } else {
+            stopAnimTimer();
+          }
+        }, 4200);
+      }
+    }
+
+    function stopAnimTimer() {
+      animPlaying = false;
+      if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+      }
+    }
+
+    function markVideoComplete() {
+      stopAnimTimer();
+      state.completed.video = true;
+      saveState();
+      showToast('Animasi pembelajaran selesai!', 'success');
+      navigateTo('simulasi');
+    }
+
+    // --- 4.5 SIMULASI INTERAKTIF PROSES BISNIS (8 TAHAPAN) ---
+    let simFeedbackState = null;
+
+    function renderSimulasiView() {
+      const isFinished = state.completed.simulasi && state.simStep >= SIMULATION_STAGES.length;
+      const currentIdx = Math.min(state.simStep, SIMULATION_STAGES.length - 1);
+      const stage = SIMULATION_STAGES[currentIdx];
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">SIMULASI INTERAKTIF PERAN TEKNISI</span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+                "ANDA ADALAH TEKNISI DI PERUSAHAAN JASA INSTALASI JARINGAN"
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Skenario Proyek: Instalasi jaringan komputer laboratorium sekolah untuk <strong class="text-cyan-300">30 unit komputer</strong>.
+              </p>
+            </div>
+            <button type="button" onclick="restartSimulasi()"
+              class="self-start px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 text-xs text-slate-300 cursor-pointer">
+              ↻ Ulangi Misi
+            </button>
+          </div>
+
+          <!-- 8-Stage Stepper Progress -->
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+            ${SIMULATION_STAGES.map((s, idx) => {
+              const done = idx < state.simStep || state.completed.simulasi;
+              const active = idx === currentIdx && !isFinished;
+              return `
+                <div class="p-2 rounded-xl border text-center transition ${
+                  done
+                    ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300'
+                    : active
+                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm shadow-cyan-500/20'
+                    : 'bg-navy-950/70 border-slate-800 text-slate-500'
+                }">
+                  <div class="font-mono text-xs font-bold">${done ? '✓' : '0' + s.stage}</div>
+                  <div class="text-[10px] truncate mt-0.5">${s.title.split(' ')[0]}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${isFinished ? `
+            <!-- Mission Accomplished Summary -->
+            <div class="bg-gradient-to-br from-navy-900 to-navy-950 border border-emerald-400/40 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-3xl">
+                🏆
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-white">MISI INSTALASI LAB 30 KOMPUTER BERHASIL!</h3>
+              <p class="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+                Selamat, <strong>${state.student.name}</strong>! Anda telah menyelesaikan seluruh 8 tahapan proses bisnis perusahaan jasa instalasi jaringan dengan keputusan teknis yang tepat dan profesional.
+              </p>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button type="button" onclick="restartSimulasi()" class="px-5 py-2.5 rounded-xl bg-navy-800 border border-slate-700 text-sm text-slate-200 cursor-pointer">
+                  Mainkan Ulang Simulasi
+                </button>
+                <button type="button" onclick="navigateTo('game')" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm cursor-pointer">
+                  Lanjut ke Game Edukasi →
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- Active Stage Decision Box -->
+            <div class="bg-navy-950/90 border border-cyan-500/25 rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">
+                  TAHAP ${stage.stage} DARI 8 • ${stage.title.toUpperCase()}
+                </span>
+              </div>
+
+              <p class="text-white text-sm sm:text-base font-medium leading-relaxed">
+                ${stage.prompt}
+              </p>
+
+              <div class="space-y-3">
+                ${stage.options.map((opt, idx) => `
+                  <button type="button" onclick="chooseSimOption(${idx})"
+                    class="w-full text-left p-4 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 hover:border-cyan-400/60 text-xs sm:text-sm text-slate-200 transition flex items-start gap-3.5 cursor-pointer">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="leading-relaxed">${opt.text}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              ${simFeedbackState ? `
+                <div class="p-4 rounded-xl border text-xs sm:text-sm leading-relaxed ${
+                  simFeedbackState.correct
+                    ? 'bg-emerald-950/85 border-emerald-400/50 text-emerald-100'
+                    : 'bg-rose-950/85 border-rose-400/50 text-rose-100'
+                }">
+                  <div class="font-bold mb-1">${simFeedbackState.correct ? '✓ Tindakan Tepat!' : '✕ Tindakan Kurang Tepat — Silakan Coba Lagi'}</div>
+                  <p>${simFeedbackState.reason}</p>
+                  ${simFeedbackState.correct ? `
+                    <button type="button" onclick="advanceSimStage()"
+                      class="mt-3 px-5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-bold text-xs sm:text-sm cursor-pointer">
+                      ${state.simStep < SIMULATION_STAGES.length - 1 ? 'Lanjut ke Tahap Berikutnya →' : 'Selesaikan Proyek & Terima BAST 🏆'}
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function chooseSimOption(optIdx) {
+      const stage = SIMULATION_STAGES[state.simStep];
+      const chosen = stage.options[optIdx];
+      simFeedbackState = chosen;
+      navigateTo('simulasi');
+    }
+
+    function advanceSimStage() {
+      simFeedbackState = null;
+      state.simStep += 1;
+      if (state.simStep >= SIMULATION_STAGES.length) {
+        state.completed.simulasi = true;
+        showToast('Selamat! Misi simulasi teknisi jaringan tuntas!', 'success');
+      }
+      saveState();
+      navigateTo('simulasi');
+    }
+
+    function restartSimulasi() {
+      simFeedbackState = null;
+      state.simStep = 0;
+      state.completed.simulasi = false;
+      saveState();
+      navigateTo('simulasi');
+    }
+
+    // --- 4.6 GAME EDUKASI (3 MINI GAMES) ---
+    let activeGameTab = 1;
+    let g1Index = 0;
+    let g1Score = 0;
+    let g2SelectedBiz = null;
+    let g2MatchedIds = [];
+    let g2ShuffledServices = [];
+    let g3UserOrder = [];
+
+    function initActiveGame() {
+      if (g2ShuffledServices.length === 0) {
+        g2ShuffledServices = [...GAME2_PAIRS].sort(() => Math.random() - 0.5);
+      }
+      if (g3UserOrder.length === 0) {
+        g3UserOrder = [...GAME3_STEPS].sort(() => Math.random() - 0.5);
+      }
+    }
+
+    function renderGameView() {
+      initActiveGame();
+      return `
+        <div class="space-y-6">
+          <!-- Game Selector Header -->
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-mono text-cyan-400">GAMIFIKASI PEMBELAJARAN TJKT</span>
+                <h2 class="font-display text-2xl font-extrabold text-white">Arena Game Edukasi</h2>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-3 py-1 rounded-lg bg-navy-900 border border-slate-700 text-cyan-300">G1: ${state.completed.games.g1} pts</span>
+                <span class="px-3 py-1 rounded-lg bg-navy-900 border border-slate-700 text-cyan-300">G2: ${state.completed.games.g2} pts</span>
+                <span class="px-3 py-1 rounded-lg bg-navy-900 border border-slate-700 text-cyan-300">G3: ${state.completed.games.g3} pts</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="switchGameTab(1)"
+                class="p-3.5 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between ${
+                  activeGameTab === 1 ? 'bg-cyan-500 text-navy-950' : 'bg-navy-900 text-slate-300 border border-slate-800 hover:border-cyan-400/40'
+                }">
+                <span>1. Tebak Istilah TJKT</span>
+                ${state.completed.games.done1 ? '<span>✓</span>' : ''}
+              </button>
+              <button type="button" onclick="switchGameTab(2)"
+                class="p-3.5 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between ${
+                  activeGameTab === 2 ? 'bg-cyan-500 text-navy-950' : 'bg-navy-900 text-slate-300 border border-slate-800 hover:border-cyan-400/40'
+                }">
+                <span>2. Cocokkan Usaha &amp; Layanan</span>
+                ${state.completed.games.done2 ? '<span>✓</span>' : ''}
+              </button>
+              <button type="button" onclick="switchGameTab(3)"
+                class="p-3.5 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between ${
+                  activeGameTab === 3 ? 'bg-cyan-500 text-navy-950' : 'bg-navy-900 text-slate-300 border border-slate-800 hover:border-cyan-400/40'
+                }">
+                <span>3. Susun Urutan Proses</span>
+                ${state.completed.games.done3 ? '<span>✓</span>' : ''}
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Game Container -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            ${activeGameTab === 1 ? renderGame1() : activeGameTab === 2 ? renderGame2() : renderGame3()}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchGameTab(tab) {
+      activeGameTab = tab;
+      navigateTo('game');
+    }
+
+    // Game 1: Tebak Istilah TJKT
+    function renderGame1() {
+      if (g1Index >= GAME1_TERMS.length) {
+        return `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-5xl">🎯</div>
+            <h3 class="font-display text-2xl font-extrabold text-white">Game 1 Selesai!</h3>
+            <p class="text-slate-300 text-sm">Skor Tebak Istilah TJKT Anda: <strong class="text-cyan-400 font-mono text-lg">${g1Score} / 100</strong></p>
+            <div class="flex justify-center gap-3">
+              <button type="button" onclick="resetGame1()" class="px-5 py-2.5 rounded-xl bg-navy-800 border border-slate-700 text-sm text-white cursor-pointer">Main Lagi</button>
+              <button type="button" onclick="switchGameTab(2)" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-navy-950 font-bold text-sm cursor-pointer">Lanjut Game 2 →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = GAME1_TERMS[g1Index];
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400">SOAL ${g1Index + 1} DARI ${GAME1_TERMS.length}</span>
+            <span class="text-xs font-mono bg-navy-950 px-3 py-1 rounded-lg text-emerald-400">Skor Sementara: ${g1Score}</span>
+          </div>
+          <div class="p-5 rounded-2xl bg-navy-950/90 border border-cyan-500/25">
+            <div class="text-xs font-mono text-slate-400 mb-1">PETUNJUK ISTILAH:</div>
+            <p class="text-white text-base sm:text-lg font-semibold leading-relaxed">"${item.clue}"</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${item.options.map(opt => `
+              <button type="button" onclick="answerGame1('${opt}')"
+                class="p-4 rounded-xl bg-navy-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 text-white font-display font-bold text-sm sm:text-base transition cursor-pointer">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerGame1(selected) {
+      const item = GAME1_TERMS[g1Index];
+      if (selected === item.answer) {
+        g1Score = Math.min(100, g1Score + Math.round(100 / GAME1_TERMS.length));
+        showToast(`Benar! Jawabannya adalah ${item.answer}.`, 'success');
+      } else {
+        showToast(`Kurang tepat! Jawaban yang benar: ${item.answer}.`, 'error');
+      }
+      g1Index++;
+      if (g1Index >= GAME1_TERMS.length) {
+        if (g1Score > 95) g1Score = 100;
+        state.completed.games.g1 = Math.max(state.completed.games.g1, g1Score);
+        state.completed.games.done1 = true;
+        saveState();
+      }
+      navigateTo('game');
+    }
+
+    function resetGame1() {
+      g1Index = 0;
+      g1Score = 0;
+      navigateTo('game');
+    }
+
+    // Game 2: Cocokkan Jenis Usaha dengan Layanannya
+    function renderGame2() {
+      const allMatched = g2MatchedIds.length === GAME2_PAIRS.length;
+      if (allMatched) {
+        return `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-5xl">🔗</div>
+            <h3 class="font-display text-2xl font-extrabold text-white">Semua Pasangan Cocok!</h3>
+            <p class="text-slate-300 text-sm">Anda berhasil mencocokkan 5 jenis usaha TJKT dengan layanannya secara tepat (Skor: 100).</p>
+            <div class="flex justify-center gap-3">
+              <button type="button" onclick="resetGame2()" class="px-5 py-2.5 rounded-xl bg-navy-800 border border-slate-700 text-sm text-white cursor-pointer">Ulangi Game 2</button>
+              <button type="button" onclick="switchGameTab(3)" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-navy-950 font-bold text-sm cursor-pointer">Lanjut Game 3 →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-300">Klik <strong>Jenis Usaha</strong> di kolom kiri, lalu klik <strong>Layanan yang Sesuai</strong> di kolom kanan.</p>
+            <span class="text-xs font-mono text-cyan-400">Cocok: ${g2MatchedIds.length}/${GAME2_PAIRS.length}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Left Column: Business Types -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-mono text-slate-400">JENIS USAHA TJKT</div>
+              ${GAME2_PAIRS.map(pair => {
+                const matched = g2MatchedIds.includes(pair.id);
+                const selected = g2SelectedBiz === pair.id;
+                return `
+                  <button type="button" ${matched ? 'disabled' : ''} onclick="selectGame2Biz('${pair.id}')"
+                    class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      matched
+                        ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300 opacity-60'
+                        : selected
+                        ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200 ring-2 ring-cyan-400/30'
+                        : 'bg-navy-900 border-slate-700 text-white hover:border-cyan-400/50'
+                    }">
+                    ${matched ? '✓ ' : ''}${pair.business}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Right Column: Services -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-mono text-slate-400">LAYANAN KEPADA PELANGGAN</div>
+              ${g2ShuffledServices.map(pair => {
+                const matched = g2MatchedIds.includes(pair.id);
+                return `
+                  <button type="button" ${matched ? 'disabled' : ''} onclick="selectGame2Service('${pair.id}')"
+                    class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${
+                      matched
+                        ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300 opacity-60'
+                        : 'bg-navy-950/90 border-slate-700 text-slate-200 hover:border-cyan-400/50'
+                    }">
+                    ${matched ? '✓ ' : ''}${pair.service}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGame2Biz(id) {
+      g2SelectedBiz = id;
+      navigateTo('game');
+    }
+
+    function selectGame2Service(serviceId) {
+      if (!g2SelectedBiz) {
+        showToast('Pilih terlebih dahulu Jenis Usaha di kolom kiri!', 'info');
+        return;
+      }
+      if (g2SelectedBiz === serviceId) {
+        g2MatchedIds.push(serviceId);
+        g2SelectedBiz = null;
+        showToast('Pasangan cocok!', 'success');
+        if (g2MatchedIds.length === GAME2_PAIRS.length) {
+          state.completed.games.g2 = 100;
+          state.completed.games.done2 = true;
+          saveState();
+        }
+      } else {
+        showToast('Belum cocok! Coba pasangkan layanan yang sesuai.', 'error');
+        g2SelectedBiz = null;
+      }
+      navigateTo('game');
+    }
+
+    function resetGame2() {
+      g2MatchedIds = [];
+      g2SelectedBiz = null;
+      g2ShuffledServices = [...GAME2_PAIRS].sort(() => Math.random() - 0.5);
+      navigateTo('game');
+    }
+
+    // Game 3: Susun Urutan Proses Bisnis
+    function renderGame3() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Susun Urutan Proses Bisnis TJKT (1 s.d. 7)</h3>
+              <p class="text-xs sm:text-sm text-slate-400">Gunakan tombol panah <strong>Naik (↑)</strong> atau <strong>Turun (↓)</strong> untuk mengurutkan tahapan dari awal hingga akhir.</p>
+            </div>
+            <button type="button" onclick="shuffleGame3()" class="self-start px-3 py-1.5 rounded-lg bg-navy-800 border border-slate-700 text-xs text-slate-300 cursor-pointer">
+              Acak Ulang
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            ${g3UserOrder.map((stepText, idx) => `
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-navy-950/90 border border-slate-700">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <span class="text-xs sm:text-sm font-medium text-white">${stepText}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="moveGame3Step(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+                    class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-cyan-500 hover:text-navy-950 disabled:opacity-30 text-white font-bold text-xs cursor-pointer">
+                    ↑
+                  </button>
+                  <button type="button" onclick="moveGame3Step(${idx}, 1)" ${idx === g3UserOrder.length - 1 ? 'disabled' : ''}
+                    class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-cyan-500 hover:text-navy-950 disabled:opacity-30 text-white font-bold text-xs cursor-pointer">
+                    ↓
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="checkGame3Order()"
+              class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-bold text-sm cursor-pointer">
+              Periksa Urutan Proses Bisnis ✓
+            </button>
+            ${state.completed.games.done3 ? `
+              <button type="button" onclick="navigateTo('studikasus')"
+                class="px-5 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-sm cursor-pointer">
+                Lanjut ke Studi Kasus →
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function moveGame3Step(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= g3UserOrder.length) return;
+      const temp = g3UserOrder[idx];
+      g3UserOrder[idx] = g3UserOrder[target];
+      g3UserOrder[target] = temp;
+      navigateTo('game');
+    }
+
+    function shuffleGame3() {
+      g3UserOrder = [...GAME3_STEPS].sort(() => Math.random() - 0.5);
+      navigateTo('game');
+    }
+
+    function checkGame3Order() {
+      let correctCount = 0;
+      g3UserOrder.forEach((item, idx) => {
+        if (item === GAME3_STEPS[idx]) correctCount++;
+      });
+
+      if (correctCount === GAME3_STEPS.length) {
+        state.completed.games.g3 = 100;
+        state.completed.games.done3 = true;
+        saveState();
+        showToast('Sempurna! Seluruh 7 tahapan proses bisnis tersusun tepat (100 poin)!', 'success');
+        navigateTo('game');
+      } else {
+        showToast(`Baru ${correctCount} dari 7 posisi yang tepat. Periksa kembali urutan tahapannya!`, 'error');
+      }
+    }
+
+    // --- 4.7 STUDI KASUS ---
+    function renderStudiKasusView() {
+      const cs = state.caseStudy;
+      const toolsList = [
+        'LAN Cable Tester',
+        'Crimping Tool & Konektor RJ45',
+        'Kabel UTP Cat6 Cadangan',
+        'Laptop Teknisi (Ping & IP Config)',
+        'Label Kabel & Cable Ties'
+      ];
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-mono text-cyan-400">LEMBER KERJA TEKNISI (TROUBLESHOOTING &amp; BISNIS)</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Studi Kasus: Gangguan Internet Kantor</h2>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-mono ${
+              state.completed.studiKasus ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/15 text-amber-300'
+            }">
+              ${state.completed.studiKasus ? '✓ Laporan Terverifikasi' : 'Tugas Analisis'}
+            </span>
+          </div>
+
+          <!-- Case Brief Box -->
+          <div class="bg-navy-950/90 border border-cyan-500/30 rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-mono text-cyan-400 font-bold">DESKRIPSI KASUS LAPANGAN:</div>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Sebuah kantor pemasaran (<strong>PT Maju Bersama</strong>) menghubungi tim Anda karena <strong>5 dari 20 komputer di divisi administrasi tiba-tiba tidak dapat mengakses internet</strong>, sedangkan 15 komputer lainnya berjalan normal. Saat dicek awal, ikon jaringan pada 5 komputer tersebut berstatus <em>"Unidentified Network / No Internet"</em> dan lampu indikator pada beberapa port switch divisi administrasi tidak menyala stabil.
+            </p>
+          </div>
+
+          <!-- 6-Step Guided Technician Form -->
+          <form id="case-study-form" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Step 1 -->
+              <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <label class="block text-xs font-mono text-cyan-400 font-bold">1. IDENTIFIKASI MASALAH</label>
+                <select id="cs-step1" class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white">
+                  <option value="">-- Pilih Hasil Identifikasi Masalah --</option>
+                  <option value="Kerusakan fisik kabel UTP/konektor RJ45 atau gangguan port switch pada jalur 5 komputer administrasi" ${cs.step1.includes('Kerusakan fisik') ? 'selected' : ''}>Kerusakan fisik kabel UTP/konektor RJ45 atau gangguan port switch pada jalur 5 komputer administrasi</option>
+                  <option value="Monitor komputer habis masa garansi sehingga internet mati" ${cs.step1.includes('Monitor') ? 'selected' : ''}>Monitor komputer habis masa garansi sehingga internet mati</option>
+                  <option value="Seluruh jaringan internet ISP di kota terputus total" ${cs.step1.includes('kota') ? 'selected' : ''}>Seluruh jaringan internet ISP di kota terputus total</option>
+                </select>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <label class="block text-xs font-mono text-cyan-400 font-bold">2. ANALISIS KEBUTUHAN PELANGGAN</label>
+                <select id="cs-step2" class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white">
+                  <option value="">-- Pilih Analisis Kebutuhan Klien --</option>
+                  <option value="Pemulihan koneksi LAN & internet pada ke-5 PC secepatnya agar operasional administrasi berjalan normal tanpa mengganggu 15 PC lain" ${cs.step2.includes('Pemulihan koneksi') ? 'selected' : ''}>Pemulihan koneksi LAN &amp; internet pada ke-5 PC secepatnya tanpa mengganggu 15 PC lain</option>
+                  <option value="Mengganti seluruh gedung kantor dengan bangunan baru" ${cs.step2.includes('gedung') ? 'selected' : ''}>Mengganti seluruh gedung kantor dengan bangunan baru</option>
+                  <option value="Menonaktifkan internet seluruh kantor selama 1 bulan" ${cs.step2.includes('Menonaktifkan') ? 'selected' : ''}>Menonaktifkan internet seluruh kantor selama 1 bulan</option>
+                </select>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <label class="block text-xs font-mono text-cyan-400 font-bold">3. MENENTUKAN TINDAKAN PERBAIKAN</label>
+                <select id="cs-step3" class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white">
+                  <option value="">-- Pilih Tindakan Perbaikan --</option>
+                  <option value="Crimping ulang konektor RJ45 yang longgar/rusak, memindahkan ke port switch yang sehat, serta memperbarui IP/DHCP client" ${cs.step3.includes('Crimping ulang') ? 'selected' : ''}>Crimping ulang konektor RJ45 yang longgar/rusak, memindahkan ke port switch yang sehat, serta memperbarui IP/DHCP client</option>
+                  <option value="Memformat ulang harddisk seluruh 20 komputer kantor" ${cs.step3.includes('Memformat') ? 'selected' : ''}>Memformat ulang harddisk seluruh 20 komputer kantor</option>
+                  <option value="Mencabut kabel listrik server utama secara mendadak" ${cs.step3.includes('Mencabut') ? 'selected' : ''}>Mencabut kabel listrik server utama secara mendadak</option>
+                </select>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <label class="block text-xs font-mono text-cyan-400 font-bold">5. MENENTUKAN PROSES PENGUJIAN</label>
+                <select id="cs-step5" class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white">
+                  <option value="">-- Pilih Prosedur Pengujian --</option>
+                  <option value="Uji fisik kabel dengan LAN Tester (pin 1-8), cek IPconfig, uji Ping ke gateway & DNS, serta tes browsing pada ke-5 PC" ${cs.step5.includes('Uji fisik') ? 'selected' : ''}>Uji fisik kabel dengan LAN Tester (pin 1-8), cek IPconfig, uji Ping ke gateway &amp; DNS, serta tes browsing pada ke-5 PC</option>
+                  <option value="Cukup menanyakan perasaan karyawan tanpa membuka komputer" ${cs.step5.includes('perasaan') ? 'selected' : ''}>Cukup menanyakan perasaan karyawan tanpa membuka komputer</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 4: Tools Checklist -->
+            <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+              <label class="block text-xs font-mono text-cyan-400 font-bold">4. MENENTUKAN ALAT YANG DIBUTUHKAN (Pilih minimal 3 alat teknis)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${toolsList.map(tool => `
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-slate-200 cursor-pointer hover:border-cyan-400/50">
+                    <input type="checkbox" name="cs-tools" value="${tool}" ${cs.step4.includes(tool) ? 'checked' : ''} class="accent-cyan-400 w-4 h-4" />
+                    <span>${tool}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Step 6: Technician Report -->
+            <div class="bg-navy-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <label for="cs-note" class="block text-xs font-mono text-cyan-400 font-bold">6. RINGKASAN LAPORAN HASIL PEKERJAAN TEKNISI</label>
+              <textarea id="cs-note" rows="3" placeholder="Tuliskan kesimpulan laporan perbaikan untuk diserahkan kepada klien PT Maju Bersama..."
+                class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">${cs.technicianNote}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-bold text-sm cursor-pointer">
+                Simpan &amp; Terbitkan Laporan Teknisi ✓
+              </button>
+              ${state.completed.studiKasus ? `
+                <button type="button" onclick="navigateTo('evaluasi')"
+                  class="px-5 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-sm cursor-pointer">
+                  Lanjut ke Evaluasi (Kuis) →
+                </button>
+              ` : ''}
+            </div>
+          </form>
+
+          ${state.completed.studiKasus ? `
+            <!-- Generated Official Technician Report Preview -->
+            <div class="bg-navy-950 border border-emerald-400/40 rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span class="font-mono text-xs text-emerald-400 font-bold">BERITA ACARA PERBAIKAN JARINGAN (TERBIT)</span>
+                <span class="font-mono text-xs text-slate-400">Teknisi: ${state.student.name} (${state.student.className})</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                <div><strong class="text-white">Identifikasi:</strong> ${cs.step1}</div>
+                <div><strong class="text-white">Kebutuhan Klien:</strong> ${cs.step2}</div>
+                <div><strong class="text-white">Tindakan Perbaikan:</strong> ${cs.step3}</div>
+                <div><strong class="text-white">Alat Digunakan:</strong> ${cs.step4.join(', ')}</div>
+                <div class="sm:col-span-2"><strong class="text-white">Pengujian:</strong> ${cs.step5}</div>
+                <div class="sm:col-span-2"><strong class="text-cyan-300">Catatan Laporan:</strong> ${cs.technicianNote}</div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.id === 'case-study-form') {
+        e.preventDefault();
+        const s1 = document.getElementById('cs-step1').value;
+        const s2 = document.getElementById('cs-step2').value;
+        const s3 = document.getElementById('cs-step3').value;
+        const s5 = document.getElementById('cs-step5').value;
+        const note = document.getElementById('cs-note').value.trim();
+        const checkedTools = Array.from(document.querySelectorAll('input[name="cs-tools"]:checked')).map(el => el.value);
+
+        if (!s1 || !s2 || !s3 || !s5) {
+          showToast('Silakan lengkapi seluruh pilihan pada langkah 1, 2, 3, dan 5.', 'error');
+          return;
+        }
+        if (!s1.includes('Kerusakan fisik') || !s2.includes('Pemulihan koneksi') || !s3.includes('Crimping ulang') || !s5.includes('Uji fisik')) {
+          showToast('Beberapa analisis teknis masih keliru. Periksa kembali pilihan langkah 1–5!', 'error');
+          return;
+        }
+        if (checkedTools.length < 3) {
+          showToast('Pilih minimal 3 peralatan kerja teknisi pada langkah 4.', 'error');
+          return;
+        }
+        if (!note) {
+          showToast('Tuliskan ringkasan laporan hasil pekerjaan pada langkah 6.', 'error');
+          return;
+        }
+
+        state.caseStudy = { step1: s1, step2: s2, step3: s3, step4: checkedTools, step5: s5, technicianNote: note };
+        state.completed.studiKasus = true;
+        saveState();
+        showToast('Laporan Studi Kasus berhasil diterbitkan!', 'success');
+        navigateTo('studiKasus'.toLowerCase());
+      }
+    });
+
+    // --- 4.8 EVALUASI (10 SOAL PILIHAN GANDA + PEMBAHASAN + KKM 75) ---
+    function renderEvaluasiView() {
+      const qState = state.quiz;
+      const answeredCount = Object.keys(qState.answers).length;
+      const passed = qState.score >= 75;
+
+      return `
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono text-cyan-400">ASESMEN AKHIR KOMPETENSI</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Evaluasi Pembelajaran (10 Soal)</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Kriteria Ketuntasan Minimal (KKM): <strong class="text-cyan-300">75 / 100</strong></p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 font-mono text-xs text-cyan-300">
+                Terjawab: ${answeredCount}/${QUIZ_QUESTIONS.length}
+              </span>
+              ${qState.submitted ? `
+                <button type="button" onclick="resetQuiz()"
+                  class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-xs sm:text-sm cursor-pointer">
+                  ↻ Ulangi Evaluasi
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${qState.submitted ? `
+            <!-- Final Score Result Banner -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border ${passed ? 'border-emerald-400/50' : 'border-rose-400/50'} flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="space-y-2 text-center md:text-left">
+                <span class="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold ${
+                  passed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'
+                }">
+                  ${passed ? 'STATUS: TUNTAS (KKM ≥ 75)' : 'STATUS: BELUM TUNTAS (KKM < 75)'}
+                </span>
+                <h3 class="font-display text-2xl font-extrabold text-white">
+                  ${passed ? `Selamat ${state.student.name}, Anda Lulus Evaluasi!` : `Tetap Semangat ${state.student.name}, Silakan Pelajari Pembahasan & Ulangi!`}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  Anda menjawab benar <strong>${Math.round(qState.score / 10)}</strong> dari <strong>${QUIZ_QUESTIONS.length}</strong> soal. Periksa pembahasan di bawah setiap soal.
+                </p>
+              </div>
+              <div class="flex flex-col items-center justify-center bg-navy-950 border border-cyan-500/30 rounded-2xl px-8 py-5 shrink-0">
+                <span class="text-xs font-mono text-slate-400">NILAI AKHIR</span>
+                <span class="font-display text-4xl font-extrabold ${passed ? 'text-emerald-400' : 'text-rose-400'}">${qState.score}</span>
+                <span class="text-[11px] font-mono text-slate-500">SKALA 0–100</span>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 10 Questions List -->
+          <div class="space-y-4">
+            ${QUIZ_QUESTIONS.map((item, qIdx) => {
+              const userChoice = qState.answers[qIdx];
+              const isCorrect = userChoice === item.correct;
+              return `
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div class="flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                      ${qIdx + 1}
+                    </span>
+                    <p class="font-semibold text-white text-sm sm:text-base leading-relaxed">${item.q}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-2.5 pl-0 sm:pl-11">
+                    ${item.options.map((opt, oIdx) => {
+                      const picked = userChoice === oIdx;
+                      let btnStyle = 'bg-navy-900/90 border-slate-700 text-slate-200 hover:border-cyan-400/50';
+                      if (qState.submitted) {
+                        if (oIdx === item.correct) {
+                          btnStyle = 'bg-emerald-950/85 border-emerald-400 text-emerald-100 font-semibold';
+                        } else if (picked && oIdx !== item.correct) {
+                          btnStyle = 'bg-rose-950/85 border-rose-400 text-rose-100';
+                        } else {
+                          btnStyle = 'bg-navy-950/50 border-slate-800 text-slate-400';
+                        }
+                      } else if (picked) {
+                        btnStyle = 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold';
+                      }
+
+                      return `
+                        <button type="button" ${qState.submitted ? 'disabled' : ''} onclick="selectQuizAnswer(${qIdx}, ${oIdx})"
+                          class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 cursor-pointer ${btnStyle}">
+                          <span class="w-6 h-6 rounded-lg bg-black/30 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                            ${String.fromCharCode(65 + oIdx)}
+                          </span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${qState.submitted ? `
+                    <div class="sm:ml-11 p-4 rounded-xl text-xs sm:text-sm leading-relaxed ${
+                      isCorrect ? 'bg-emerald-950/50 border border-emerald-500/30 text-emerald-200' : 'bg-amber-950/50 border border-amber-500/30 text-amber-200'
+                    }">
+                      <strong>${isCorrect ? '✓ Benar!' : 'ℹ Pembahasan:'}</strong> ${item.explanation}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Submit or Next Action -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            ${!qState.submitted ? `
+              <span class="text-xs sm:text-sm text-slate-300">Pastikan seluruh 10 soal telah dijawab sebelum menekan tombol kirim.</span>
+              <button type="button" onclick="submitQuiz()"
+                class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-bold text-sm cursor-pointer">
+                Selesai &amp; Hitung Nilai Akhir ✓
+              </button>
+            ` : `
+              <button type="button" onclick="resetQuiz()"
+                class="px-5 py-2.5 rounded-xl bg-navy-800 border border-slate-700 text-sm text-white cursor-pointer">
+                ↻ Ulangi Evaluasi
+              </button>
+              <button type="button" onclick="navigateTo('refleksi')"
+                class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm cursor-pointer">
+                Lanjut ke Refleksi Pembelajaran →
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizAnswer(qIdx, oIdx) {
+      if (state.quiz.submitted) return;
+      state.quiz.answers[qIdx] = oIdx;
+      saveState();
+      navigateTo('evaluasi');
+    }
+
+    function submitQuiz() {
+      if (Object.keys(state.quiz.answers).length < QUIZ_QUESTIONS.length) {
+        showToast(`Masih ada ${QUIZ_QUESTIONS.length - Object.keys(state.quiz.answers).length} soal yang belum dijawab!`, 'error');
+        return;
+      }
+
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (state.quiz.answers[idx] === item.correct) correct++;
+      });
+
+      const score = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+      state.quiz.score = score;
+      state.quiz.submitted = true;
+      state.completed.evaluasi = score >= 75;
+      saveState();
+
+      if (score >= 75) {
+        showToast(`Selamat! Nilai Anda ${score} (TUNTAS)!`, 'success');
+      } else {
+        showToast(`Nilai Anda ${score} (Belum mencapai KKM 75). Pelajari pembahasan dan ulangi!`, 'info');
+      }
+      navigateTo('evaluasi');
+    }
+
+    function resetQuiz() {
+      state.quiz = { answers: {}, submitted: false, score: 0 };
+      state.completed.evaluasi = false;
+      saveState();
+      navigateTo('evaluasi');
+      showToast('Evaluasi telah direset. Silakan kerjakan kembali!', 'info');
+    }
+
+    // --- 4.9 REFLEKSI & RINGKASAN LAPORAN SISWA ---
+    function renderRefleksiView() {
+      const r = state.reflection;
+      const pct = calculateProgress();
+
+      return `
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-mono text-cyan-400">PENUTUP &amp; EVALUASI DIRI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Refleksi Pembelajaran</h2>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono ${
+                r.saved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 text-slate-300'
+              }">
+                ${r.saved ? '✓ Refleksi Tersimpan' : 'Lengkapi 4 Pertanyaan'}
+              </span>
+            </div>
+
+            <form id="reflection-form" class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-cyan-300 mb-1.5">1. Apa hal baru yang Anda pelajari hari ini?</label>
+                <textarea id="ref-q1" rows="2" required placeholder="Tuliskan konsep atau wawasan baru tentang proses bisnis TJKT yang Anda dapatkan..."
+                  class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">${r.q1}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-cyan-300 mb-1.5">2. Apa manfaat memahami proses bisnis TJKT bagi Anda?</label>
+                <textarea id="ref-q2" rows="2" required placeholder="Jelaskan manfaat memahami alur kerja dan standar layanan perusahaan jaringan..."
+                  class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">${r.q2}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-cyan-300 mb-1.5">3. Tahapan proses bisnis mana yang menurut Anda paling menarik?</label>
+                <textarea id="ref-q3" rows="2" required placeholder="Misalnya tahap survei lokasi, perancangan topologi, instalasi, pengujian, atau BAST..."
+                  class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">${r.q3}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-cyan-300 mb-1.5">4. Bagaimana penerapan materi ini di dunia kerja atau wirausaha TJKT nanti?</label>
+                <textarea id="ref-q4" rows="2" required placeholder="Ceritakan rencana penerapan sikap kerja profesional dan SOP TJKT saat PKL maupun bekerja..."
+                  class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">${r.q4}</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+                <button type="submit"
+                  class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 font-bold text-sm cursor-pointer">
+                  Simpan Refleksi Pembelajaran ✓
+                </button>
+                <button type="button" onclick="window.print()"
+                  class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-cyan-500/30 text-cyan-300 font-bold text-sm cursor-pointer">
+                  🖨️ Cetak Ringkasan Hasil Belajar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Printable Student Portfolio / Summary Card -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4 border border-cyan-400/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <div class="text-xs font-mono text-cyan-400">REKAPITULASI CAPAIAN SISWA</div>
+                <h3 class="font-display text-xl font-extrabold text-white">TJKT BUSINESS LEARNING — RAPOR MISI</h3>
+              </div>
+              <div class="text-xs font-mono text-slate-300">
+                ${state.student.name} • ${state.student.className}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3.5 rounded-xl bg-navy-950/90 border border-slate-800">
+                <div class="text-[11px] font-mono text-slate-400">PROGRES TOTAL</div>
+                <div class="font-display text-xl font-extrabold text-cyan-400 mt-1">${pct}%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-navy-950/90 border border-slate-800">
+                <div class="text-[11px] font-mono text-slate-400">SIMULASI PROYEK</div>
+                <div class="font-display text-sm font-bold text-emerald-400 mt-2">${state.completed.simulasi ? '8/8 TUNTAS' : `Tahap ${state.simStep}/8`}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-navy-950/90 border border-slate-800">
+                <div class="text-[11px] font-mono text-slate-400">SKOR GAME (RATA2)</div>
+                <div class="font-display text-xl font-extrabold text-cyan-300 mt-1">
+                  ${Math.round((state.completed.games.g1 + state.completed.games.g2 + state.completed.games.g3) / 3)}
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-navy-950/90 border border-slate-800">
+                <div class="text-[11px] font-mono text-slate-400">NILAI EVALUASI</div>
+                <div class="font-display text-xl font-extrabold ${state.quiz.score >= 75 ? 'text-emerald-400' : 'text-amber-400'} mt-1">
+                  ${state.quiz.submitted ? state.quiz.score : '-'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.id === 'reflection-form') {
+        e.preventDefault();
+        const q1 = document.getElementById('ref-q1').value.trim();
+        const q2 = document.getElementById('ref-q2').value.trim();
+        const q3 = document.getElementById('ref-q3').value.trim();
+        const q4 = document.getElementById('ref-q4').value.trim();
+
+        if (!q1 || !q2 || !q3 || !q4) {
+          showToast('Silakan isi keempat pertanyaan refleksi.', 'error');
+          return;
+        }
+
+        state.reflection = { q1, q2, q3, q4, saved: true };
+        state.completed.refleksi = true;
+        saveState();
+        showToast('Refleksi pembelajaran berhasil disimpan!', 'success');
+        navigateTo('refleksi');
+      }
+    });
+
+    // ---------------------------------------------------------------------
+    // 5. BOOTSTRAP ON LOAD
+    // ---------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      if (state.student && state.student.name) {
+        enterApp();
+      }
+    });
+  </script>
+</body>
+</html>
